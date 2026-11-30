@@ -1,153 +1,40 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useAnimationControls, useInView } from 'framer-motion'
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
-interface WorkSlide {
-  id: string
-  title: string
-  description: string
-  mobileImage: string
-  circleImage: string
-  href: string
-  external?: boolean
+const AVR_WORK = {
+  id: 'avr-cinemax',
+  title: 'AVR Cinemax',
+  description:
+    'Stream the latest Kannada blockbusters, South Indian cinema, original web series, documentaries, and live sports in HD on AVR Cinemax OTT. Available on Android, iOS, Web & Smart TV.',
+  mobileImage: '/ottfast-images/avrcinemax-mobile.jpg',
+  circleImage: '/ottfast-images/avrcinemax-logo.png',
+  href: 'https://avrcinemax.com/home',
 }
-
-const WORK_SLIDES: WorkSlide[] = [
-  {
-    id: 'avr-cinemax',
-    title: 'AVR Cinemax',
-    description:
-      'Stream the latest Kannada blockbusters, South Indian cinema, original web series, documentaries, and live sports in HD on AVR Cinemax OTT. Available on Android, iOS, Web & Smart TV.',
-    mobileImage: '/ottfast-images/avrcinemax-mobile.jpg',
-    circleImage: '/ottfast-images/avrcinemax-logo.png',
-    href: 'https://avrcinemax.com/home',
-    external: true,
-  },
-  {
-    id: 'filmmakers',
-    title: 'Filmmakers & Creators',
-    description:
-      'Create your own personalized movie and video streaming platform with built-in SVOD, TVOD, and AVOD monetization to generate 5x more revenue.',
-    mobileImage: '/sectors/filmmakers.jpg',
-    circleImage: '/sectors/filmmakers.jpg',
-    href: '/industries/filmmakers',
-  },
-  {
-    id: 'enterprise',
-    title: 'Enterprise & Education',
-    description:
-      'Engage your corporate workforce or enrolled students with secure live broadcasts, on-demand training libraries, and DRM-protected channels.',
-    mobileImage: '/sectors/enterprise.jpg',
-    circleImage: '/sectors/enterprise.jpg',
-    href: '/industries/enterprise',
-  },
-]
 
 const EASE = [0.22, 1, 0.36, 1] as const
-
-// Left slides upward from below (+280 -> 0); Right slides downward from above (-280 -> 0)
-const makeContainerVariants = (
-  enterDelay: number,
-  enterDuration: number,
-  invertDirection = false,
-) => {
-  const sign = invertDirection ? -1 : 1
-  return {
-    enter: (dir: number) => ({
-      y: (dir > 0 ? 280 : -280) * sign,
-      opacity: 0,
-    }),
-    center: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: enterDuration, delay: enterDelay, ease: EASE },
-    },
-    exit: (dir: number) => ({
-      y: (dir > 0 ? -280 : 280) * sign,
-      opacity: 0,
-      transition: { duration: 0.55, delay: 0, ease: EASE },
-    }),
-  }
-}
-
-const leftVariants = {
-  enter: (dir: number) => ({
-    y: dir > 0 ? 22 : -22,
-    scale: 0.92,
-    opacity: 0,
-    filter: 'blur(10px)',
-    zIndex: 1,
-  }),
-  center: {
-    y: 0,
-    scale: 1,
-    opacity: 1,
-    filter: 'blur(0px)',
-    zIndex: 2,
-    transition: { duration: 1.05, ease: EASE },
-  },
-  exit: (dir: number) => ({
-    y: dir > 0 ? -22 : 22,
-    scale: 1.04,
-    opacity: 0,
-    filter: 'blur(10px)',
-    zIndex: 3,
-    transition: { duration: 0.95, ease: EASE },
-  }),
-}
-const rightVariants = makeContainerVariants(0.16, 0.78, false)
-
 const OSCAR_EASE = [0.76, 0, 0.24, 1] as const
-
-const screenSlideVariants = {
-  enter: {
-    clipPath: 'circle(0% at 50% 50%)',
-    scale: 1.06,
-    opacity: 1,
-    zIndex: 2,
-  },
-  center: {
-    clipPath: 'circle(140% at 50% 50%)',
-    scale: 1,
-    opacity: 1,
-    zIndex: 2,
-    transition: { duration: 1.0, ease: OSCAR_EASE },
-  },
-  exit: {
-    clipPath: 'circle(140% at 50% 50%)',
-    scale: 0.96,
-    opacity: 0,
-    filter: 'brightness(0.55)',
-    zIndex: 1,
-    transition: { duration: 0.9, ease: OSCAR_EASE },
-  },
-}
 
 export function AudienceShowcaseSection() {
   const cardRef = useRef<HTMLDivElement>(null)
   const dispMapRef = useRef<SVGFEDisplacementMapElement>(null)
-  const isFirstRender = useRef(true)
+  const rafIdRef = useRef<number | null>(null)
   const phoneControls = useAnimationControls()
   const isInView = useInView(cardRef, { once: true, amount: 0.25 })
-  const [[activeIdx, direction], setSlide] = useState<[number, number]>([0, 1])
-  const active = WORK_SLIDES[activeIdx]
+  const [rippleKey, setRippleKey] = useState(0)
 
-  // Drive SVG liquid water-ripple displacement wave + subtle phone frame zoom pulse on slide change
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
+  // Drive SVG liquid water-ripple displacement wave + subtle phone frame zoom pulse
+  const runWaterWave = useCallback(() => {
     phoneControls.start({
       scale: [1, 1.045, 1],
       transition: { duration: 0.42, times: [0, 0.35, 1], ease: [0.22, 1, 0.36, 1] },
     })
 
     const dispMap = dispMapRef.current
-    let rafId = 0
     const start = performance.now()
     const duration = 950
+
+    if (rafIdRef.current) window.cancelAnimationFrame(rafIdRef.current)
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration)
@@ -157,34 +44,30 @@ export function AudienceShowcaseSection() {
         dispMap.setAttribute('scale', (wave * 44).toFixed(2))
       }
       if (t < 1) {
-        rafId = window.requestAnimationFrame(tick)
+        rafIdRef.current = window.requestAnimationFrame(tick)
       } else if (dispMap) {
         dispMap.setAttribute('scale', '0')
+        rafIdRef.current = null
       }
     }
 
-    rafId = window.requestAnimationFrame(tick)
-    return () => {
-      window.cancelAnimationFrame(rafId)
-      if (dispMap) dispMap.setAttribute('scale', '0')
+    rafIdRef.current = window.requestAnimationFrame(tick)
+  }, [phoneControls])
+
+  const handlePhoneClick = () => {
+    setRippleKey((prev) => prev + 1)
+    runWaterWave()
+  }
+
+  // Trigger ripple once on initial scroll into view
+  useEffect(() => {
+    if (isInView) {
+      runWaterWave()
     }
-  }, [activeIdx, phoneControls])
-
-  const goTo = (nextIdx: number) => {
-    if (nextIdx === activeIdx) return
-    const dir = nextIdx > activeIdx ? 1 : -1
-    setSlide([nextIdx, dir])
-  }
-
-  const handlePrev = () => {
-    const nextIdx = (activeIdx - 1 + WORK_SLIDES.length) % WORK_SLIDES.length
-    setSlide([nextIdx, -1])
-  }
-
-  const handleNext = () => {
-    const nextIdx = (activeIdx + 1) % WORK_SLIDES.length
-    setSlide([nextIdx, 1])
-  }
+    return () => {
+      if (rafIdRef.current) window.cancelAnimationFrame(rafIdRef.current)
+    }
+  }, [isInView, runWaterWave])
 
   return (
     <section className="relative z-10 w-full bg-black pt-8 pb-16 lg:pt-16 lg:pb-24 px-4 sm:px-6 lg:px-8">
@@ -202,54 +85,32 @@ export function AudienceShowcaseSection() {
           ref={cardRef}
           className="relative rounded-[16px] bg-[#121215] border border-white/[0.06] px-4 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-0 overflow-visible"
         >
-          <div className="relative flex items-center gap-3 sm:gap-6 lg:min-h-[380px]">
-            {/* Fixed Left Vertical Dot Indicator */}
-            <div className="flex flex-col items-center gap-2.5 shrink-0 z-10">
-              {WORK_SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  aria-label={`Select ${slide.title}`}
-                  onClick={() => goTo(idx)}
-                  className={`rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === activeIdx
-                      ? 'size-2 bg-[#7C3AED] shadow-[0_0_12px_rgba(124,58,237,0.85)]'
-                      : 'size-1.5 bg-white/25 hover:bg-white/50'
-                  }`}
-                />
-              ))}
-            </div>
-
+          <div className="relative flex items-center lg:min-h-[380px]">
             {/* 3-Column Layout */}
             <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left: Full-Card-Height Masked Column (logo travels from container bottom to top) */}
+              {/* Left: AVR Cinemax Circle Logo */}
               <div className="lg:col-span-4 h-[210px] lg:h-[380px] flex items-center justify-center overflow-hidden">
-                <AnimatePresence initial={false} custom={direction} mode="popLayout">
-                  <motion.div
-                    key={active.id}
-                    custom={direction}
-                    variants={leftVariants}
-                    initial="enter"
-                    animate={isInView ? 'center' : 'enter'}
-                    exit="exit"
-                    className="size-36 sm:size-44 rounded-full bg-black border border-white/15 p-0 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_28px_rgba(245,158,11,0.14)] will-change-transform"
-                  >
-                    <img
-                      src={active.circleImage}
-                      alt={active.title}
-                      className={`w-full h-full ${
-                        active.external ? 'object-contain' : 'object-cover rounded-full'
-                      }`}
-                    />
-                  </motion.div>
-                </AnimatePresence>
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.92, filter: 'blur(10px)' }}
+                  animate={isInView ? { opacity: 1, scale: 1, filter: 'blur(0px)' } : {}}
+                  transition={{ duration: 0.95, ease: EASE }}
+                  className="size-36 sm:size-44 rounded-full bg-black border border-white/15 p-0 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_28px_rgba(245,158,11,0.14)] will-change-transform"
+                >
+                  <img
+                    src={AVR_WORK.circleImage}
+                    alt={AVR_WORK.title}
+                    className="w-full h-full object-contain"
+                  />
+                </motion.div>
               </div>
 
-              {/* Center: Anchored Flagship Mobile Hardware Mockup Breaking Out of Container */}
+              {/* Center: Interactive Phone Frame (with Hand Cursor on Hover & Water Ripple Animation on Click) */}
               <div className="lg:col-span-4 flex items-center justify-center">
                 <motion.div
                   animate={phoneControls}
-                  className="relative z-20 lg:-my-14 w-[215px] xs:w-[240px] sm:w-[265px] lg:w-[285px] rounded-[36px] sm:rounded-[40px] border-[4px] sm:border-[5px] border-[#2b2b33] ring-1 ring-white/15 bg-[#08080b] p-1 shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform"
+                  onClick={handlePhoneClick}
+                  title="Click to interact"
+                  className="relative z-20 lg:-my-14 w-[215px] xs:w-[240px] sm:w-[265px] lg:w-[285px] rounded-[36px] sm:rounded-[40px] border-[4px] sm:border-[5px] border-[#2b2b33] ring-1 ring-white/15 bg-[#08080b] p-1 shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform cursor-pointer select-none group/phone hover:ring-white/30 transition-shadow"
                 >
                   {/* Left Side Volume Buttons */}
                   <div className="hidden sm:block absolute -left-[7px] top-24 h-8 w-[3px] rounded-l-sm bg-[#34343e]" />
@@ -294,30 +155,24 @@ export function AudienceShowcaseSection() {
                       className="absolute inset-0"
                       style={{ filter: 'url(#phone-water-ripple)' }}
                     >
-                      <AnimatePresence initial={false} custom={direction} mode="popLayout">
-                        <motion.img
-                          key={active.id}
-                          src={active.mobileImage}
-                          alt={active.title}
-                          custom={direction}
-                          variants={screenSlideVariants}
-                          initial="enter"
-                          animate={isInView ? 'center' : 'enter'}
-                          exit="exit"
-                          className="absolute inset-0 w-full h-full object-cover object-center will-change-transform rounded-[33px]"
-                        />
-                      </AnimatePresence>
+                      <img
+                        src={AVR_WORK.mobileImage}
+                        alt={AVR_WORK.title}
+                        className="absolute inset-0 w-full h-full object-cover object-center will-change-transform rounded-[33px]"
+                      />
                     </div>
 
-                    {/* Expanding Water-Drop Ripple Ring Overlay (only on slide change) */}
-                    <AnimatePresence initial={false} mode="popLayout">
-                      <motion.div
-                        key={`ripple-${active.id}`}
-                        initial={{ scale: 0.05, opacity: 0.75 }}
-                        animate={{ scale: 3.4, opacity: 0 }}
-                        transition={{ duration: 0.95, ease: OSCAR_EASE }}
-                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-36 rounded-full border-2 border-white/45 shadow-[0_0_24px_rgba(164,138,251,0.55)] pointer-events-none z-10"
-                      />
+                    {/* Expanding Water-Drop Ripple Ring Overlay (triggers on each click) */}
+                    <AnimatePresence mode="popLayout">
+                      {rippleKey > 0 && (
+                        <motion.div
+                          key={`ripple-${rippleKey}`}
+                          initial={{ scale: 0.05, opacity: 0.75 }}
+                          animate={{ scale: 3.4, opacity: 0 }}
+                          transition={{ duration: 0.95, ease: OSCAR_EASE }}
+                          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-36 rounded-full border-2 border-white/45 shadow-[0_0_24px_rgba(164,138,251,0.55)] pointer-events-none z-10"
+                        />
+                      )}
                     </AnimatePresence>
 
                     {/* Subtle Glass Screen Highlight */}
@@ -329,67 +184,32 @@ export function AudienceShowcaseSection() {
                 </motion.div>
               </div>
 
-              {/* Right: Full-Card-Height Masked Column (text travels from container bottom to top) */}
+              {/* Right: AVR Cinemax Description & External Link */}
               <div className="lg:col-span-4 h-[210px] lg:h-[380px] flex items-center overflow-hidden">
-                <AnimatePresence initial={false} custom={direction} mode="popLayout">
-                  <motion.div
-                    key={active.id}
-                    custom={direction}
-                    variants={rightVariants}
-                    initial="enter"
-                    animate={isInView ? 'center' : 'enter'}
-                    exit="exit"
-                    className="w-full flex flex-col justify-center gap-6 will-change-transform"
-                  >
-                    <p className="text-[14.5px] sm:text-[15.5px] leading-[24px] text-white/80 font-light">
-                      {active.description}
-                    </p>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
+                  className="w-full flex flex-col justify-center gap-6 will-change-transform"
+                >
+                  <p className="text-[14.5px] sm:text-[15.5px] leading-[24px] text-white/80 font-light">
+                    {AVR_WORK.description}
+                  </p>
 
-                    <div className="flex justify-end">
-                      {active.external ? (
-                        <a
-                          href={active.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white hover:text-[#A48AFB] transition-colors"
-                        >
-                          <span>Learn more</span>
-                          <ArrowUpRight className="size-3.5" />
-                        </a>
-                      ) : (
-                        <Link
-                          to={active.href}
-                          className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white hover:text-[#A48AFB] transition-colors"
-                        >
-                          <span>Learn more</span>
-                          <ArrowUpRight className="size-3.5" />
-                        </Link>
-                      )}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+                  <div className="flex justify-end">
+                    <a
+                      href={AVR_WORK.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white hover:text-[#A48AFB] transition-colors"
+                    >
+                      <span>Learn more</span>
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  </div>
+                </motion.div>
               </div>
             </div>
-          </div>
-
-          {/* Bottom Controls: Shifted up cleanly into bottom-right corner */}
-          <div className="mt-4 lg:mt-0 lg:absolute lg:bottom-8 lg:right-14 flex items-center justify-end gap-2 z-20">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous project"
-              className="size-10 rounded-[8px] bg-[#0a0a0d] border border-white/10 hover:border-white/45 text-white/75 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next project"
-              className="size-10 rounded-[8px] bg-[#0a0a0d] border border-white/45 hover:border-white text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <ChevronRight className="size-4" />
-            </button>
           </div>
         </div>
       </div>
