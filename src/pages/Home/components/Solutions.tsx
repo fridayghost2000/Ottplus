@@ -144,18 +144,18 @@ export function Solutions() {
         }
       `}</style>
 
-      <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16">
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-14 xl:gap-20">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-10 lg:px-12 xl:px-16">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-12 xl:gap-16">
           {/* Left Intro Column with Single-Line 'Our solutions' */}
-          <div className="w-full lg:w-[380px] xl:w-[440px] shrink-0 flex flex-col items-start gap-7 pt-4">
+          <div className="w-full lg:w-[300px] xl:w-[380px] 2xl:w-[440px] shrink-0 flex flex-col items-start gap-6 sm:gap-7 pt-4">
             <h2
-              className="text-[44px] sm:text-[54px] lg:text-[62px] leading-tight tracking-[-1.5px] text-[#faf9f5] whitespace-nowrap"
+              className="text-[34px] sm:text-[52px] lg:text-[62px] leading-tight tracking-[-1.5px] text-[#faf9f5]"
               style={{ fontFamily: "'Adamina', Georgia, serif" }}
             >
               Our solutions
             </h2>
 
-            <p className="text-[16px] sm:text-[18px] leading-[28px] text-white/70 max-w-[380px]">
+            <p className="text-[15px] sm:text-[18px] leading-[26px] sm:leading-[28px] text-white/70 max-w-[380px]">
               We offer different solutions to meet different needs. Explore all the options to find your ideal pack.
             </p>
 
@@ -168,7 +168,7 @@ export function Solutions() {
           </div>
 
           {/* Right Cards Carousel - Exactly 2 Large Prominent Cards like Figma */}
-          <div className="w-full lg:w-[940px] xl:w-[1020px] 2xl:w-[1080px] shrink-0 flex flex-col items-center gap-8">
+          <div className="w-full lg:flex-1 lg:max-w-[1080px] min-w-0 flex flex-col items-center gap-8">
             {/* Viewport masking container strictly showing 2 cards side-by-side */}
             <div className="w-full overflow-hidden pt-1">
               <div

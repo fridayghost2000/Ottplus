@@ -140,18 +140,18 @@ export default function PricingPage() {
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent pointer-events-none" />
 
           <div className="relative z-10 w-full max-w-[1405px] mx-auto">
-            <div className="max-w-4xl mx-auto text-center space-y-6 py-10 sm:py-16 lg:py-24">
+            <div className="max-w-4xl mx-auto text-center space-y-6 py-8 sm:py-16 lg:py-24">
               <h1
-                className="text-[38px] sm:text-[52px] lg:text-[62px] leading-[1.12] tracking-[-1.8px] text-[#faf9f5] font-normal"
+                className="text-[28px] xs:text-[36px] sm:text-[50px] lg:text-[62px] leading-[1.15] tracking-[-1.5px] sm:tracking-[-1.8px] text-[#faf9f5] font-normal break-words"
                 style={{ fontFamily: "'Adamina', Georgia, serif" }}
               >
                 Every Plan Offers Limitless Content &amp; Users.
               </h1>
-              <p className="text-[16px] sm:text-[18px] leading-[27px] text-[rgba(250,249,245,0.72)] max-w-2xl mx-auto">
+              <p className="text-[15px] sm:text-[18px] leading-[25px] sm:leading-[27px] text-[rgba(250,249,245,0.72)] max-w-2xl mx-auto">
                 Nothing except Revenue. Earn 100% of your content revenue with white-labeled apps,
                 built-in Amazon CDN, and multi-model monetization.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
                 <LiquidMetalButton
                   label="Request Demo"
                   onClick={() => navigate('/request-demo')}

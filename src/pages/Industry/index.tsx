@@ -52,17 +52,17 @@ export default function IndustryPage() {
             >
               <div className="lg:col-span-6 space-y-6">
                 <h1
-                  className="text-[38px] sm:text-[52px] lg:text-[62px] leading-[1.12] tracking-[-1.8px] text-[#faf9f5] font-normal"
+                  className="text-[28px] xs:text-[36px] sm:text-[50px] lg:text-[62px] leading-[1.15] tracking-[-1.5px] sm:tracking-[-1.8px] text-[#faf9f5] font-normal break-words"
                   style={{ fontFamily: "'Adamina', Georgia, serif" }}
                 >
                   Streaming Solutions for Every Business Sector.
                 </h1>
-                <p className="text-[16px] sm:text-[18px] leading-[27px] text-[rgba(250,249,245,0.72)] max-w-xl">
+                <p className="text-[15px] sm:text-[18px] leading-[25px] sm:leading-[27px] text-[rgba(250,249,245,0.72)] max-w-xl">
                   OTTFAST supports streaming goals on a very large scale—empowering broadcasters,
                   educators, filmmakers, enterprises, fitness coaches, sports leagues, faith
                   communities, and creators.
                 </p>
-                <div className="flex flex-wrap items-center gap-4 pt-2">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
                   <LiquidMetalButton
                     label="Request Demo"
                     onClick={() => navigate('/request-demo')}
@@ -130,17 +130,17 @@ export default function IndustryPage() {
               className="relative z-10 w-full max-w-[1405px] mx-auto"
             >
               {theme.heroLayout === 'centered' && (
-                <div className="max-w-4xl mx-auto text-center space-y-6 py-10 sm:py-16 lg:py-24">
+                <div className="max-w-4xl mx-auto text-center space-y-6 py-8 sm:py-16 lg:py-24">
                   <h1
-                    className="text-[38px] sm:text-[52px] lg:text-[62px] leading-[1.12] tracking-[-1.8px] text-[#faf9f5] font-normal"
+                    className="text-[28px] xs:text-[36px] sm:text-[50px] lg:text-[62px] leading-[1.15] tracking-[-1.5px] sm:tracking-[-1.8px] text-[#faf9f5] font-normal break-words"
                     style={{ fontFamily: "'Adamina', Georgia, serif" }}
                   >
                     {activeIndustry.heroHeadline}
                   </h1>
-                  <p className="text-[16px] sm:text-[18px] leading-[27px] text-[rgba(250,249,245,0.72)] max-w-2xl mx-auto">
+                  <p className="text-[15px] sm:text-[18px] leading-[25px] sm:leading-[27px] text-[rgba(250,249,245,0.72)] max-w-2xl mx-auto">
                     {activeIndustry.heroSummary}
                   </p>
-                  <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+                  <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
                     <LiquidMetalButton
                       label="Request Demo"
                       onClick={() => navigate('/request-demo')}
@@ -157,7 +157,7 @@ export default function IndustryPage() {
               )}
 
               {theme.heroLayout === 'split-left' && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-6 order-2 lg:order-1">
                     <Visual5D
                       src={activeIndustry.heroImage}
@@ -166,17 +166,17 @@ export default function IndustryPage() {
                       maxHeightClass="max-h-[430px]"
                     />
                   </div>
-                  <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
+                  <div className="lg:col-span-6 order-1 lg:order-2 space-y-5 sm:space-y-6">
                     <h1
-                      className="text-[38px] sm:text-[52px] lg:text-[60px] leading-[1.12] tracking-[-1.8px] text-[#faf9f5] font-normal"
+                      className="text-[28px] xs:text-[36px] sm:text-[50px] lg:text-[60px] leading-[1.15] tracking-[-1.5px] sm:tracking-[-1.8px] text-[#faf9f5] font-normal break-words"
                       style={{ fontFamily: "'Adamina', Georgia, serif" }}
                     >
                       {activeIndustry.heroHeadline}
                     </h1>
-                    <p className="text-[16px] sm:text-[18px] leading-[27px] text-[rgba(250,249,245,0.72)] max-w-xl">
+                    <p className="text-[15px] sm:text-[18px] leading-[25px] sm:leading-[27px] text-[rgba(250,249,245,0.72)] max-w-xl">
                       {activeIndustry.heroSummary}
                     </p>
-                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
                       <LiquidMetalButton
                         label="Request Demo"
                         onClick={() => navigate('/request-demo')}
@@ -201,13 +201,13 @@ export default function IndustryPage() {
 
         {/* Industry Specs & Core Capabilities */}
         {!isCatalogView && (
-          <section className="w-full py-14 lg:py-20 px-4 sm:px-8 border-t border-white/10">
-            <div className="max-w-[1405px] mx-auto space-y-10">
-              <HoverHighlightGrid className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <section className="w-full py-12 lg:py-20 px-4 sm:px-8 border-t border-white/10">
+            <div className="max-w-[1405px] mx-auto space-y-8 sm:space-y-10">
+              <HoverHighlightGrid className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {activeIndustry.specs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="rounded-2xl bg-[#111111]/45 border border-white/[0.05] p-5 cursor-pointer"
+                    className="rounded-2xl bg-[#111111]/45 border border-white/[0.05] p-4 sm:p-5 cursor-pointer"
                   >
                     <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
                       {spec.label}

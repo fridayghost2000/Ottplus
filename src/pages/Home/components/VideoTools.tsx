@@ -116,9 +116,9 @@ export function VideoTools() {
     <section className="relative w-full bg-black py-20 lg:py-28 overflow-hidden">
       <div className="max-w-[1405px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="text-center max-w-4xl mx-auto mb-16 lg:mb-20">
+        <div className="text-center max-w-4xl mx-auto mb-14 sm:mb-16 lg:mb-20 px-2">
           <h2
-            className="text-[32px] sm:text-[42px] lg:text-[49.6px] leading-[1.2] lg:leading-[62px] tracking-[-1.5px] lg:tracking-[-1.98px] text-[#faf9f5]"
+            className="text-[26px] xs:text-[32px] sm:text-[42px] lg:text-[49.6px] leading-[1.2] lg:leading-[62px] tracking-[-1.2px] lg:tracking-[-1.98px] text-[#faf9f5]"
             style={{ fontFamily: "'Adamina', Georgia, serif" }}
           >
             Power up your business with video tools

@@ -187,9 +187,9 @@ export function AudienceShowcaseSection() {
   }
 
   return (
-    <section className="relative z-10 w-full bg-black pt-8 pb-16 lg:pt-12 lg:pb-24 px-4 sm:px-6 lg:px-8">
+    <section className="relative z-10 w-full bg-black pt-8 pb-16 lg:pt-16 lg:pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[1405px] mx-auto">
-        <div className="text-center max-w-4xl mx-auto mb-14 lg:mb-20">
+        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20 lg:mb-28">
           <h2
             className="text-[32px] sm:text-[42px] lg:text-[49.6px] leading-[1.2] tracking-[-1.2px] text-[#faf9f5] font-normal"
             style={{ fontFamily: "'Adamina', Georgia, serif" }}
@@ -200,9 +200,9 @@ export function AudienceShowcaseSection() {
 
         <div
           ref={cardRef}
-          className="relative rounded-[16px] bg-[#121215] border border-white/[0.06] px-6 sm:px-10 lg:px-14 py-8 lg:py-0 overflow-visible"
+          className="relative rounded-[16px] bg-[#121215] border border-white/[0.06] px-4 sm:px-10 lg:px-14 py-6 sm:py-8 lg:py-0 overflow-visible"
         >
-          <div className="relative flex items-center gap-5 sm:gap-6 lg:min-h-[380px]">
+          <div className="relative flex items-center gap-3 sm:gap-6 lg:min-h-[380px]">
             {/* Fixed Left Vertical Dot Indicator */}
             <div className="flex flex-col items-center gap-2.5 shrink-0 z-10">
               {WORK_SLIDES.map((slide, idx) => (
@@ -249,7 +249,7 @@ export function AudienceShowcaseSection() {
               <div className="lg:col-span-4 flex items-center justify-center">
                 <motion.div
                   animate={phoneControls}
-                  className="relative z-20 lg:-my-14 w-[240px] sm:w-[265px] lg:w-[285px] rounded-[40px] border-[5px] border-[#2b2b33] ring-1 ring-white/15 bg-[#08080b] p-1 shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform"
+                  className="relative z-20 lg:-my-14 w-[215px] xs:w-[240px] sm:w-[265px] lg:w-[285px] rounded-[36px] sm:rounded-[40px] border-[4px] sm:border-[5px] border-[#2b2b33] ring-1 ring-white/15 bg-[#08080b] p-1 shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform"
                 >
                   {/* Left Side Volume Buttons */}
                   <div className="hidden sm:block absolute -left-[7px] top-24 h-8 w-[3px] rounded-l-sm bg-[#34343e]" />

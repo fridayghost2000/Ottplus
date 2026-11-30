@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { LiquidMetalButton } from '../ui/liquid-metal-button'
 
 /* ─── Social Icon SVGs (inline for crisp rendering) ─── */
 const FacebookIcon = () => (
@@ -22,50 +23,37 @@ const YouTubeIcon = () => (
     <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
   </svg>
 )
-const PhoneIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5 shrink-0">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-  </svg>
-)
-const EmailIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5 shrink-0">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-  </svg>
-)
 
-/* ─── Link data ─── */
+/* ─── Link data (sorted shortest to longest) ─── */
 const usefulLinks = [
+  { label: 'LMS', to: '/products/lms' },
   { label: 'Home', to: '/' },
   { label: 'Blog', to: '/resources/blog' },
-  { label: 'Contact Sales', to: '/request-demo' },
   { label: 'Request Demo', to: '/request-demo' },
+  { label: 'Contact Sales', to: '/contact-sales' },
+  { label: 'Appointment app', to: '/products/appointment-app' },
+  { label: 'Club Booking App', to: '/products/club-booking-app' },
 ]
 
 const industries = [
-  { label: 'Broadcast & Media', to: '/industries/broadcast-media' },
-  { label: 'Education & e-Learning', to: '/industries/education-e-learning' },
-  { label: 'Filmmakers', to: '/industries/filmmakers' },
-  { label: 'Enterprise', to: '/industries/enterprise' },
-  { label: 'Fitness', to: '/industries/fitness' },
   { label: 'Sports', to: '/industries/sports' },
+  { label: 'Fitness', to: '/industries/fitness' },
   { label: 'Religious', to: '/industries/religious' },
   { label: 'Youtubers', to: '/industries/youtubers' },
+  { label: 'Enterprise', to: '/industries/enterprise' },
+  { label: 'Filmmakers', to: '/industries/filmmakers' },
+  { label: 'Broadcast & Media', to: '/industries/broadcast-media' },
+  { label: 'Education & e-Learning', to: '/industries/education-e-learning' },
 ]
 
 const services = [
-  { label: 'SmartTV', to: '/products/smart-tv' },
   { label: 'HbbTV', to: '/products/hbbtv' },
-  { label: 'IPTV for Governments', to: '/products/iptv' },
-  { label: 'IPTV for Broadcast/satellite', to: '/products/iptv' },
-  { label: 'IPTV for MSOs / ISPs', to: '/products/iptv' },
-  { label: 'IPTV for Operators', to: '/products/iptv' },
-  { label: 'IPTV for Content Owners/Syndicators', to: '/products/iptv' },
-]
-
-const uxdlabProducts = [
-  'Appointment app',
-  'LMS',
-  'Club Booking App',
+  { label: 'SmartTV', to: '/products/smart-tv' },
+  { label: 'IPTV for Operators', to: '/products/iptv-for-operators' },
+  { label: 'IPTV for MSOs / ISPs', to: '/products/iptv-for-msos-isps' },
+  { label: 'IPTV for Governments', to: '/products/iptv-for-governments' },
+  { label: 'IPTV for Broadcast/satellite', to: '/products/iptv-for-broadcast-satellite' },
+  { label: 'IPTV for Content Owners/Syndicators', to: '/products/iptv-for-content-owners-syndicators' },
 ]
 
 const socialLinks = [
@@ -77,17 +65,27 @@ const socialLinks = [
 
 /* ─── Footer Component ─── */
 export function Footer() {
+  const navigate = useNavigate()
+
   return (
-    <footer className="relative w-full bg-[#0a0a0f] text-[#faf9f5] overflow-hidden">
-      {/* ── Ambient purple glow blobs ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
+    <footer className="relative w-full bg-black text-[#faf9f5] border-t border-white/10 overflow-hidden">
+      {/* Ambient Multi-Color Gradient Glows (matching Figma node 2:4657) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none opacity-80 z-0">
+        {/* Purple / Magenta Glow Blob on Left */}
         <div
-          className="absolute blur-[120px] w-[800px] h-[800px] -right-[200px] -bottom-[200px] rounded-full opacity-20"
-          style={{ background: 'radial-gradient(circle, rgb(147, 51, 234) 0%, transparent 70%)' }}
+          className="absolute blur-[85px] h-[1140px] -left-[186px] -top-[120px] w-[1663px] rounded-full opacity-30"
+          style={{
+            backgroundImage:
+              'linear-gradient(138.2deg, rgb(147, 51, 234) 0%, rgb(176, 72, 255) 50%, rgb(176, 72, 255) 100%)',
+          }}
         />
+        {/* Cyan / Blue Glow Blob on Right */}
         <div
-          className="absolute blur-[100px] w-[600px] h-[600px] left-[20%] -top-[100px] rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, rgb(139, 92, 246) 0%, transparent 70%)' }}
+          className="absolute blur-[75px] h-[1246px] left-[780px] -top-[180px] w-[1467px] rounded-full opacity-25 bg-gradient-to-r from-[#3b82f6] to-[#2dd4bf]"
+        />
+        {/* Amber / Orange Warm Glow Blob */}
+        <div
+          className="absolute blur-[65px] h-[209px] -left-[95px] top-[30px] w-[526px] rounded-full opacity-20 bg-gradient-to-r from-[#fbbf24] to-[#f97316]"
         />
       </div>
 
@@ -95,25 +93,30 @@ export function Footer() {
         {/* ══════════════════════════════════════════════════════
             TOP ROW: Contact Info + Social Icons
            ══════════════════════════════════════════════════════ */}
-        <div className="pt-16 pb-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/10">
+        <div className="pt-12 pb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/10">
           {/* Contact Info */}
-          <div className="flex flex-col sm:flex-row gap-8">
+          <div className="flex flex-col sm:flex-row gap-8 sm:gap-16 lg:gap-24">
             <div>
-              <span className="text-xs uppercase tracking-widest text-[#8b8a88] mb-1 block">Contact</span>
+              <span className="text-xs uppercase tracking-widest text-[#8b8a88] mb-1.5 block">Contact</span>
               <a href="mailto:hello@ottfast.com" className="text-[15px] text-white/90 hover:text-white transition-colors">
                 hello@ottfast.com
               </a>
             </div>
             <div>
-              <span className="text-xs uppercase tracking-widest text-[#8b8a88] mb-1 block">Support</span>
-              <a href="tel:+919310327900" className="text-[15px] text-white/90 hover:text-white transition-colors">
-                +91 93103 27900
-              </a>
+              <span className="text-xs uppercase tracking-widest text-[#8b8a88] mb-1.5 block">Support</span>
+              <div className="flex flex-col gap-1.5 text-[15px] text-white/90">
+                <a href="tel:+919310327900" className="hover:text-white transition-colors">
+                  India: +91 93103 27900
+                </a>
+                <a href="tel:+14158004936" className="hover:text-white transition-colors">
+                  USA: +1(415)800-4936
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Social Icons */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 md:mr-10 lg:mr-16">
             {socialLinks.map((s) => (
               <a
                 key={s.label}
@@ -132,28 +135,20 @@ export function Footer() {
         {/* ══════════════════════════════════════════════════════
             MIDDLE: Nav Columns (left ~60%) + 3D CTA (right ~40%)
            ══════════════════════════════════════════════════════ */}
-        <div className="py-14 flex flex-col lg:flex-row gap-14 lg:gap-8">
+        <div className="py-10 sm:py-12 flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-10">
           {/* ── Left side: Nav columns ── */}
-          <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 lg:gap-6">
-            {/* Products of UXDLAB */}
-            <div>
-              <h4 className="text-[15px] font-bold text-white mb-5 tracking-tight">Products of UXDLAB</h4>
-              <ul className="space-y-3 text-[14px] text-[#8b8a88]">
-                {uxdlabProducts.map((p) => (
-                  <li key={p}>
-                    <span className="hover:text-white/70 transition-colors cursor-default">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
+          <div className="flex flex-wrap gap-x-8 sm:gap-x-14 lg:gap-x-16 gap-y-8">
             {/* Useful Links */}
             <div>
-              <h4 className="text-[15px] font-bold text-white mb-5 tracking-tight">Useful Links</h4>
-              <ul className="space-y-3 text-[14px] text-[#8b8a88]">
+              <h4 className="text-[15.5px] font-bold text-white mb-4 tracking-tight">Useful Links</h4>
+              <ul className="space-y-2.5 text-[14.5px] text-[#8b8a88]">
                 {usefulLinks.map((l) => (
                   <li key={l.label}>
-                    <Link to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
+                    {l.to ? (
+                      <Link to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
+                    ) : (
+                      <span className="hover:text-white/70 transition-colors cursor-default">{l.label}</span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -161,8 +156,8 @@ export function Footer() {
 
             {/* Industries */}
             <div>
-              <h4 className="text-[15px] font-bold text-white mb-5 tracking-tight">Industries</h4>
-              <ul className="space-y-3 text-[14px] text-[#8b8a88]">
+              <h4 className="text-[15.5px] font-bold text-white mb-4 tracking-tight">Industries</h4>
+              <ul className="space-y-2.5 text-[14.5px] text-[#8b8a88]">
                 {industries.map((l) => (
                   <li key={l.label}>
                     <Link to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
@@ -173,8 +168,8 @@ export function Footer() {
 
             {/* Services */}
             <div>
-              <h4 className="text-[15px] font-bold text-white mb-5 tracking-tight">Services</h4>
-              <ul className="space-y-3 text-[14px] text-[#8b8a88]">
+              <h4 className="text-[15.5px] font-bold text-white mb-4 tracking-tight">Services</h4>
+              <ul className="space-y-2.5 text-[14.5px] text-[#8b8a88]">
                 {services.map((l) => (
                   <li key={l.label}>
                     <Link to={l.to} className="hover:text-white transition-colors">{l.label}</Link>
@@ -182,91 +177,37 @@ export function Footer() {
                 ))}
               </ul>
             </div>
-
-            {/* Contact Us */}
-            <div>
-              <h4 className="text-[15px] font-bold text-white mb-5 tracking-tight">Contact us</h4>
-              <div className="space-y-4 text-[14px] text-[#8b8a88]">
-                {/* Phone numbers */}
-                <div className="flex items-start gap-2.5">
-                  <PhoneIcon />
-                  <div className="space-y-1">
-                    <p>India: <a href="tel:+919310327900" className="hover:text-white transition-colors">+91 93103 27900</a></p>
-                    <p>USA: <a href="tel:+14158004936" className="hover:text-white transition-colors">+1(415)800-4936</a></p>
-                  </div>
-                </div>
-                {/* Email */}
-                <div className="flex items-start gap-2.5">
-                  <EmailIcon />
-                  <div>
-                    <p>Email:</p>
-                    <a href="mailto:hello@ottfast.com" className="hover:text-white transition-colors">hello@ottfast.com</a>
-                  </div>
-                </div>
-                {/* Social Icons (mobile-friendly repeat) */}
-                <div className="pt-2">
-                  <p className="text-white/60 text-[13px] mb-2.5">Social</p>
-                  <div className="flex items-center gap-3">
-                    {socialLinks.map((s) => (
-                      <a
-                        key={`contact-${s.label}`}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={s.label}
-                        className="text-white/50 hover:text-white transition-colors"
-                      >
-                        <s.icon />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* ── Right side: 3D Sculpture + CTA Card ── */}
-          <div className="lg:w-[380px] xl:w-[420px] shrink-0 flex flex-col items-center justify-center relative">
-            {/* Purple glow behind the sculpture */}
-            <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full blur-[80px] opacity-30 pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgb(147, 51, 234) 0%, transparent 70%)' }}
-            />
-
-            {/* Floating 3D Sculpture */}
+          <div className="w-full lg:w-[480px] xl:w-[520px] shrink-0 flex flex-col items-center justify-center relative">
+            {/* Floating 3D Sculpture (overlapping top of CTA card like premiercs.com) */}
             <motion.div
-              className="relative w-[260px] h-[220px] mb-6"
-              animate={{ y: [0, -14, 0] }}
+              className="relative z-10 w-[220px] sm:w-[275px] h-[180px] sm:h-[220px] -mb-12 sm:-mb-16 cursor-default"
+              animate={{ y: [0, -12, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             >
               <img
-                src="/ottfast-images/footer-3d-sculpture.png"
-                alt=""
-                className="w-full h-full object-contain drop-shadow-[0_8px_32px_rgba(139,92,246,0.4)]"
+                src="/ottfast-images/footer-3d-sculpture 1.png"
+                alt="3D Sculpture"
+                className="w-full h-full object-contain transition-transform duration-500 ease-out hover:scale-108"
                 loading="lazy"
               />
             </motion.div>
 
             {/* CTA Card */}
-            <div className="relative w-full max-w-[340px] rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 backdrop-blur-sm p-6 text-center">
+            <div className="relative w-full max-w-[460px] rounded-2xl bg-[#050507] border border-white/10 pt-16 sm:pt-20 pb-7 sm:pb-8 px-6 sm:px-8 text-left shadow-2xl">
               <h3
-                className="text-[22px] leading-tight text-white mb-3"
+                className="text-[21px] sm:text-[25px] leading-snug text-white mb-5"
                 style={{ fontFamily: "'Adamina', Georgia, serif" }}
               >
                 Launch your OTT platform today
               </h3>
-              <p className="text-[13.5px] text-[#8b8a88] mb-5 leading-relaxed">
-                Stream, monetize & grow with the most powerful white-label OTT solution.
-              </p>
-              <Link
-                to="/request-demo"
-                className="inline-flex items-center gap-2 bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[14px] font-medium px-6 py-2.5 rounded-full transition-colors"
-              >
-                Discover the advantage
-                <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 -rotate-45">
-                  <path fillRule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clipRule="evenodd" />
-                </svg>
-              </Link>
+              <LiquidMetalButton
+                label="Discover the advantage"
+                width={220}
+                onClick={() => navigate('/request-demo')}
+              />
             </div>
           </div>
         </div>
@@ -274,7 +215,7 @@ export function Footer() {
         {/* ══════════════════════════════════════════════════════
             BOTTOM BAR: Copyright + Legal
            ══════════════════════════════════════════════════════ */}
-        <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-[#8b8a88]">
+        <div className="py-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-[#8b8a88]">
           <p>© 2026 OTTFast Inc. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-white transition-colors">Privacy</a>

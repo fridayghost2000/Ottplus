@@ -364,6 +364,138 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     useCases: ['YouTubers & Creators', 'Fitness Studios', 'EdTech Platforms', 'Niche SVOD Brands'],
   },
   {
+    slug: 'lms',
+    category: 'apps-tv',
+    categoryLabel: 'APPS & TV',
+    title: 'Learning Management System (LMS)',
+    shortDescription: 'Enterprise video LMS for academies, courses & e-learning',
+    heroHeadline: 'Turnkey Video LMS & E-Learning Platform',
+    heroSummary:
+      'Deliver interactive education, live lectures, secure course streaming, student assessments, and automated certificate generation on a fully customized white-label e-learning platform.',
+    heroImage: '/ottfast-images/Group-26.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    secondaryImage: '/ottfast-images/Group-27.png',
+    homepageSectionHref: '/#solutions',
+    homepageSectionLabel: 'See LMS Platform',
+    highlights: [
+      {
+        title: 'Structured Curriculum & Video Lessons',
+        description:
+          'Organize modular video courses with chapter markers, interactive quizzes, downloadable PDFs, and progress tracking.',
+      },
+      {
+        title: 'Piracy-Proof Educational Video',
+        description:
+          'Dynamic user-specific screen watermarking and multi-DRM stop course recording and unauthorized account sharing.',
+      },
+      {
+        title: 'Interactive Live Classrooms',
+        description:
+          'Ultra-low latency live sessions with two-way chat, Q&A breakout rooms, and automatic recording archiving.',
+      },
+      {
+        title: 'Flexible Course Monetization',
+        description:
+          'Sell one-time course passes, recurring academy subscriptions, or institutional multi-seat licenses.',
+      },
+    ],
+    specs: [
+      { label: 'Learning Tools', value: 'Quizzes, Notes, Certificate Gen' },
+      { label: 'Interactivity', value: 'Live Q&A, Polls, Student Chat' },
+      { label: 'Protection', value: 'Dynamic Watermark & DRM' },
+      { label: 'Integrations', value: 'Zoom, Stripe, Zapier, SCORM' },
+    ],
+    useCases: ['Universities & Colleges', 'EdTech Startups', 'Corporate Training Portals', 'Professional Coaches & Tutors'],
+  },
+  {
+    slug: 'appointment-app',
+    category: 'apps-tv',
+    categoryLabel: 'APPS & TV',
+    title: 'Appointment Booking App',
+    shortDescription: 'Video consultation & appointment scheduling platform',
+    heroHeadline: 'Seamless Appointment Scheduling & Video Consultations',
+    heroSummary:
+      'Power your professional services with automated calendar booking, integrated video consultations, real-time client notifications, and secure multi-currency payment processing.',
+    heroImage: '/ottfast-images/Group-341.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    secondaryImage: '/ottfast-images/Group-29.png',
+    homepageSectionHref: '/#solutions',
+    homepageSectionLabel: 'See Booking System',
+    highlights: [
+      {
+        title: 'Automated Calendar Scheduling',
+        description:
+          'Intelligent time-zone synced calendar booking with buffer times, recurring slots, and automated reminders.',
+      },
+      {
+        title: 'In-App Secure Video Calls',
+        description:
+          'High-definition WebRTC video and audio consultations with screen sharing directly inside mobile and web apps.',
+      },
+      {
+        title: 'Integrated Upfront Payments',
+        description:
+          'Collect consulting fees upfront via credit card, Apple Pay, Google Pay, or localized payment options.',
+      },
+      {
+        title: 'Client Management & History',
+        description:
+          'Centralized client profiles, session notes, recorded consultation archives, and follow-up messaging.',
+      },
+    ],
+    specs: [
+      { label: 'Video Engine', value: 'HD WebRTC & End-to-End TLS' },
+      { label: 'Syncing', value: 'Google Calendar, Outlook, iCal' },
+      { label: 'Alerts', value: 'SMS, WhatsApp, Email Reminders' },
+      { label: 'Mobile Apps', value: 'Custom iOS & Android Listings' },
+    ],
+    useCases: ['Telehealth & Doctors', 'Legal & Financial Advisors', 'Fitness Coaches & Therapists', 'Executive Consultants'],
+  },
+  {
+    slug: 'club-booking-app',
+    category: 'apps-tv',
+    categoryLabel: 'APPS & TV',
+    title: 'Club Booking App',
+    shortDescription: 'Sports club, facility reservations & member management',
+    heroHeadline: 'All-in-One Sports Club & Facility Booking Platform',
+    heroSummary:
+      'Streamline court and turf reservations, membership tier passes, tournament brackets, and live event streaming for sports clubs, wellness resorts, and recreational communities.',
+    heroImage: '/ottfast-images/ott-platform-5d.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    secondaryImage: '/ottfast-images/ott-upscale-5d.png',
+    homepageSectionHref: '/#solutions',
+    homepageSectionLabel: 'See Club Platform',
+    highlights: [
+      {
+        title: 'Real-Time Court & Facility Booking',
+        description:
+          'Interactive slot selector for tennis courts, soccer turfs, golf simulators, and wellness studios.',
+      },
+      {
+        title: 'Digital Membership Passes & QR Entry',
+        description:
+          'Tiered annual or monthly memberships with Apple Wallet / Google Wallet contactless QR check-ins.',
+      },
+      {
+        title: 'Club Tournament Live Streaming',
+        description:
+          'Broadcast local matches, championship finals, and coaching clinics live to member mobile and TV apps.',
+      },
+      {
+        title: 'Automated Billing & Waitlists',
+        description:
+          'Smart auto-cancellations, automated waitlist promotions, and instant split-payment options for groups.',
+      },
+    ],
+    specs: [
+      { label: 'Facility Types', value: 'Courts, Turfs, Studios, Gyms' },
+      { label: 'Access Control', value: 'Digital QR & Turnstile Integration' },
+      { label: 'Memberships', value: 'Recurring Subscriptions & Day Passes' },
+      { label: 'Streaming', value: 'Multi-Camera Club Match Feeds' },
+    ],
+    useCases: ['Racquet & Tennis Clubs', 'Football & Turf Venues', 'Golf & Country Clubs', 'Community Fitness Centers'],
+  },
+  {
     slug: 'smart-tv',
     category: 'apps-tv',
     categoryLabel: 'APPS & TV',
@@ -543,6 +675,226 @@ export const PRODUCTS_DATA: ProductItemData[] = [
       'Telecom Operators',
       'Government & Broadcast Networks',
     ],
+  },
+  {
+    slug: 'iptv-for-operators',
+    category: 'iptv-infra',
+    categoryLabel: 'IPTV & INFRASTRUCTURE',
+    title: 'IPTV for Operators',
+    shortDescription: 'Scalable IPTV solutions for telecom & network operators',
+    heroHeadline: 'IPTV Services & Infrastructure for Telecom Operators',
+    heroSummary:
+      'With little cost, reach your audience and distribute your content to any device, anywhere in the world. Deliver unmatched speed, top-tier video quality, multi-CDN scale, and safeguard your linear & on-demand channels.',
+    heroImage: '/ottfast-images/ott-platform-5d.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    secondaryImage: '/ottfast-images/ott-upscale-5d.png',
+    homepageSectionHref: '/#industries',
+    homepageSectionLabel: 'Explore Operator Solutions',
+    highlights: [
+      {
+        title: 'Centralized Platform Management',
+        description:
+          'On-cloud or on-premise, manage your entire IPTV catalog, user tiers, and delivery from one unified dashboard.',
+      },
+      {
+        title: 'Cross-App Store Availability',
+        description:
+          'Your branded IPTV application deployed across Android TV, Apple TV, Fire TV, Roku, Tizen, and mobile stores.',
+      },
+      {
+        title: 'Comprehensive Subscriber Analytics',
+        description:
+          'Gain real-time insights into viewing habits, churn risk, ARPU, subscription cohorts, and stream performance.',
+      },
+      {
+        title: 'Global Multi-CDN Delivery',
+        description:
+          'Utilize automated multi-CDN routing for low-latency live television and 4K VOD distribution worldwide.',
+      },
+    ],
+    specs: [
+      { label: 'Deployment', value: 'Cloud or On-Premise' },
+      { label: 'Protocols', value: 'HLS, DASH, SRT, RTSP' },
+      { label: 'DRM', value: 'Widevine, FairPlay, PlayReady' },
+      { label: 'Middleware', value: 'Integrated Billing & EPG' },
+    ],
+    useCases: ['Telecom Operators', 'Tier-1/2 Network Providers', 'Mobile Carriers', 'Regional Telcos'],
+  },
+  {
+    slug: 'iptv-for-msos-isps',
+    category: 'iptv-infra',
+    categoryLabel: 'IPTV & INFRASTRUCTURE',
+    title: 'IPTV for MSOs / ISPs',
+    shortDescription: 'Modernize broadband & fiber networks with multi-screen TV',
+    heroHeadline: 'Next-Gen IPTV Distribution for MSOs & Broadband ISPs',
+    heroSummary:
+      'Modernize outmoded video distribution with turnkey multi-screen streaming for mobile, tablets, and Smart TVs. Deliver interactive services like Live TV, VOD, catch-up, and cloud DVR to subscribers on and off your network.',
+    heroImage: '/ottfast-images/Group-26.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    secondaryImage: '/ottfast-images/Group-27.png',
+    homepageSectionHref: '/#industries',
+    homepageSectionLabel: 'See ISP Capabilities',
+    highlights: [
+      {
+        title: 'Bundle Broadband with Linear TV',
+        description:
+          'Increase broadband ARPU and slash churn by offering premium live TV bundles without expensive legacy coax/QAM gear.',
+      },
+      {
+        title: 'Cloud DVR & Catch-Up TV',
+        description:
+          'Give subscribers 7-day replay, pause live TV, and multi-hour cloud recording accessible from any home screen.',
+      },
+      {
+        title: 'Multi-Screen Client Applications',
+        description:
+          'Custom-branded native apps for Smart TVs, streaming sticks, iOS, and Android eliminating proprietary set-top box costs.',
+      },
+      {
+        title: 'Multi-Level Content Protection',
+        description:
+          'Studio-certified DRM including Widevine, FairPlay, and PlayReady with geo-fencing and network-based authentication.',
+      },
+    ],
+    specs: [
+      { label: 'Distribution', value: 'FTTH, GPON, DOCSIS & OTT' },
+      { label: 'Interactive TV', value: 'Cloud DVR, Time-Shift, EPG' },
+      { label: 'STB Options', value: 'Android TV Operator Tier & BYOD' },
+      { label: 'Network Efficiency', value: 'Multicast-to-Unicast & Caching' },
+    ],
+    useCases: ['Fiber Internet Providers', 'Cable MSOs', 'Fixed Wireless ISPs', 'Broadband Cooperatives'],
+  },
+  {
+    slug: 'iptv-for-governments',
+    category: 'iptv-infra',
+    categoryLabel: 'IPTV & INFRASTRUCTURE',
+    title: 'IPTV for Governments',
+    shortDescription: 'Secure closed-network streaming for public sector & defense',
+    heroHeadline: 'Secure IPTV & Video Streaming for Government & Defense',
+    heroSummary:
+      'Keep your citizens, agency personnel, and defense divisions updated locally, nationally, or across international borders with ultra-secure live TV, emergency broadcasts, and encrypted on-demand video repositories.',
+    heroImage: '/ottfast-images/ott-platform-5d.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    secondaryImage: '/ottfast-images/ott-upscale-5d.png',
+    homepageSectionHref: '/#industries',
+    homepageSectionLabel: 'Explore Public Sector Tech',
+    highlights: [
+      {
+        title: 'Air-Gapped & Closed-Network Support',
+        description:
+          'Deploy on isolated intranet networks, government clouds, or tactical edge nodes with zero public internet dependencies.',
+      },
+      {
+        title: 'Role-Based Access & Encrypted Video',
+        description:
+          'Granular security permissions, single sign-on (SAML/AD), dynamic watermarking, and military-grade stream encryption.',
+      },
+      {
+        title: 'Emergency Alert & Live Override',
+        description:
+          'Instant broadcast interruption for critical briefings, safety protocols, and civil defense notifications.',
+      },
+      {
+        title: 'Low-Bandwidth Tactical Optimization',
+        description:
+          'Advanced codec tuning (H.265/AV1) ensuring reliable transmission over constrained satellite and mobile tactical links.',
+      },
+    ],
+    specs: [
+      { label: 'Security', value: 'End-to-End Encryption & FIPS Ready' },
+      { label: 'Network', value: 'Isolated LAN/WAN, SIPR/NIPR Compatible' },
+      { label: 'Authentication', value: 'SSO, PKI / Smart Card, LDAP' },
+      { label: 'Compliance', value: 'Audit Logging & Full Session Trace' },
+    ],
+    useCases: ['Government Agencies', 'Defense & Military Bases', 'Municipalities & Civic Bodies', 'Diplomatic Missions'],
+  },
+  {
+    slug: 'iptv-for-broadcast-satellite',
+    category: 'iptv-infra',
+    categoryLabel: 'IPTV & INFRASTRUCTURE',
+    title: 'IPTV for Broadcast & Satellite',
+    shortDescription: 'Transition satellite & DTH feeds to global IP streaming',
+    heroHeadline: 'Hybrid IPTV & OTT Streaming for Satellite Broadcasters',
+    heroSummary:
+      'Expand beyond satellite footprints to capture new audiences worldwide. Transform legacy DTH, DVB-S/S2, and SDI feeds into broadcast-grade IP streams with cloud DVR, catch-up TV, and dynamic server-side ad insertion.',
+    heroImage: '/ottfast-images/Group-341.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    secondaryImage: '/ottfast-images/Group-29.png',
+    homepageSectionHref: '/#industries',
+    homepageSectionLabel: 'See Broadcast Migration',
+    highlights: [
+      {
+        title: 'Direct SDI & Transport Stream Ingest',
+        description:
+          'Ingest raw satellite feeds via MPEG-TS, SRT, or Zixi directly into cloud transcoders with zero frame loss.',
+      },
+      {
+        title: 'Global Footprint Expansion',
+        description:
+          'Bypass costly transponder leases to reach diaspora audiences and international viewers over standard broadband.',
+      },
+      {
+        title: 'Server-Side Dynamic Ad Insertion (SSAI)',
+        description:
+          'Replace broadcast commercial breaks with targeted digital video ads to maximize monetization per viewer.',
+      },
+      {
+        title: 'Frame-Accurate EPG & Catch-Up',
+        description:
+          'Synchronize electronic program guides seamlessly with automated start-over and 14-day cloud archive playback.',
+      },
+    ],
+    specs: [
+      { label: 'Ingest Formats', value: 'SRT, Zixi, RTMP, UDP/TS, SDI' },
+      { label: 'Playout', value: '24/7 Linear + Auto SCTE-35 Marker' },
+      { label: 'Latency', value: 'Sub-3s Broadcast Glass-to-Glass' },
+      { label: 'Monetization', value: 'SSAI, Ad Pods, PPV Events' },
+    ],
+    useCases: ['Satellite TV Networks', 'DTH Operators', 'Free-To-Air (FTA) Channels', 'Regional Broadcast Syndicates'],
+  },
+  {
+    slug: 'iptv-for-content-owners-syndicators',
+    category: 'iptv-infra',
+    categoryLabel: 'IPTV & INFRASTRUCTURE',
+    title: 'IPTV for Content Owners & Syndicators',
+    shortDescription: 'Syndicate & monetize premium channel packages worldwide',
+    heroHeadline: 'Global IPTV Playout & Syndication for Content Owners',
+    heroSummary:
+      'We provide a top-notch streaming experience that scales with you as you expand your consumer base. Monetize your linear & VOD libraries worldwide with cloud playout, multi-DRM security, and automated FAST channel distribution.',
+    heroImage: '/ottfast-images/ott-platform-5d.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    secondaryImage: '/ottfast-images/ott-upscale-5d.png',
+    homepageSectionHref: '/#industries',
+    homepageSectionLabel: 'See Syndication Pipeline',
+    highlights: [
+      {
+        title: 'Cloud Linear Playout & FAST Channels',
+        description:
+          'Stitch VOD assets into 24/7 scheduled live linear channels ready for syndication across Pluto, Roku Channel, and Samsung TV Plus.',
+      },
+      {
+        title: 'Multi-DRM & Content Tokenization',
+        description:
+          'Safeguard high-value studio catalogs with multi-DRM encryption and time-bound playback tokens.',
+      },
+      {
+        title: 'Flexible Business Models',
+        description:
+          'Mix AVOD, SVOD, TVOD, and wholesale B2B channel syndication under a single unified billing dashboard.',
+      },
+      {
+        title: 'Worldwide Multi-CDN Scaling',
+        description:
+          'Distribute content seamlessly to millions of concurrent viewers across 190+ countries with 99.99% uptime.',
+      },
+    ],
+    specs: [
+      { label: 'Syndication', value: 'FAST, HLS, DASH, MRSS Feeds' },
+      { label: 'Content Security', value: 'Studio DRM + Forensic Watermark' },
+      { label: 'Channel Creation', value: 'Drag-and-Drop Cloud Scheduler' },
+      { label: 'Analytics', value: 'Real-Time Concurrents & Ad Yield' },
+    ],
+    useCases: ['Film & Television Studios', 'FAST Channel Creators', 'Sports League Rights Holders', 'Global Content Aggregators'],
   },
   {
     slug: 'drm-security',

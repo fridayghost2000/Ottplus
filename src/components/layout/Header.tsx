@@ -299,7 +299,7 @@ export function Header() {
         </Link>
 
         {/* Center: Navigation Links matching Figma node 2:1447 */}
-        <nav className="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-[49.6px] text-[14.5px] font-medium text-white tracking-[0px] leading-[24.8px] font-sans">
+        <nav className="hidden lg:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 items-center gap-6 xl:gap-[49.6px] text-[14.5px] font-medium text-white tracking-[0px] leading-[24.8px] font-sans">
           <div
             className="relative flex items-center"
             onMouseEnter={() => openMenu('products')}
@@ -373,32 +373,20 @@ export function Header() {
         </nav>
 
         {/* Right: Project-Themed Action Buttons (Desktop) */}
-        <div className="hidden md:flex items-center gap-3.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-3.5 shrink-0">
           <Link
             to="/request-demo"
-            className="px-4 py-1.5 rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/35 text-white text-[13.5px] font-medium transition-all whitespace-nowrap"
-          >
-            Get a demo
-          </Link>
-          <Link
-            to="/#contact"
-            className="text-[13.5px] font-medium text-white/80 hover:text-white transition-colors whitespace-nowrap px-2 py-1.5"
-          >
-            Login
-          </Link>
-          <Link
-            to="/#contact"
             style={{
               backgroundImage: 'linear-gradient(155deg, #4B0082 0%, #6D00B8 48%, #9B00FF 100%)',
             }}
             className="px-4 py-1.5 rounded-full border border-[#B84DFF]/40 text-white text-[13.5px] font-medium shadow-[0_0_20px_rgba(155,0,255,0.38)] hover:brightness-110 transition-all whitespace-nowrap"
           >
-            Signup
+            Get a demo
           </Link>
         </div>
 
         {/* Right: Mobile Menu Trigger */}
-        <div className="flex items-center md:hidden">
+        <div className="flex items-center lg:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-1.5 rounded-lg text-white hover:bg-white/10 transition-colors"
@@ -421,7 +409,7 @@ export function Header() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => setActiveMenu(null)}
-              className="hidden md:block fixed inset-0 top-[65.1px] bg-black/50 backdrop-blur-[2px] z-40"
+              className="hidden lg:block fixed inset-0 top-[65.1px] bg-black/50 backdrop-blur-[2px] z-40"
             />
 
             <motion.div
@@ -439,8 +427,8 @@ export function Header() {
               }
               className={
                 activeMenu === 'resources'
-                  ? 'hidden md:block fixed top-[65.1px] w-max min-w-[210px] z-50'
-                  : 'hidden md:block fixed left-0 right-0 top-[65.1px] w-full z-50'
+                  ? 'hidden lg:block fixed top-[65.1px] w-max min-w-[210px] z-50'
+                  : 'hidden lg:block fixed left-0 right-0 top-[65.1px] w-full z-50'
               }
             >
               <div
@@ -586,7 +574,7 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#080808]/95 backdrop-blur-2xl border-b border-[#252833] px-6 py-4 space-y-3 max-h-[82vh] overflow-y-auto">
+        <div className="lg:hidden bg-[#080808]/95 backdrop-blur-2xl border-b border-[#252833] px-4 sm:px-6 py-4 space-y-3 max-h-[calc(100dvh-66px)] overflow-y-auto overscroll-contain">
           {[
             { key: 'products' as const, label: 'Products', sections: PRODUCT_SECTIONS },
             { key: 'industries' as const, label: 'Industries', sections: INDUSTRY_SECTIONS },
@@ -685,26 +673,12 @@ export function Header() {
             <Link
               to="/request-demo"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center px-4 py-2.5 rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.1] text-white text-[14px] font-medium transition-all"
-            >
-              Get a demo
-            </Link>
-            <Link
-              to="/#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2 text-[14px] font-medium text-white/80 hover:text-white transition-colors"
-            >
-              Login
-            </Link>
-            <Link
-              to="/#contact"
-              onClick={() => setMobileMenuOpen(false)}
               style={{
                 backgroundImage: 'linear-gradient(155deg, #4B0082 0%, #6D00B8 48%, #9B00FF 100%)',
               }}
               className="w-full text-center px-4 py-2.5 rounded-full border border-[#B84DFF]/40 text-white text-[14px] font-medium shadow-[0_0_20px_rgba(155,0,255,0.38)] hover:brightness-110 transition-all"
             >
-              Signup
+              Get a demo
             </Link>
           </div>
         </div>

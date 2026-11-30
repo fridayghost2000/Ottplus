@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import lottie, { type AnimationItem } from 'lottie-web'
 
 // Reusable Lottie Component for Brightcove's animated cards
@@ -80,11 +81,11 @@ function CornerNotch({ position, href = '#', notchColor }: CornerNotchProps) {
       : 'bc-notch-bl -bottom-1 -left-1 origin-bottom-left rounded-tr-[24px]'
 
   return (
-    <a
-      href={href}
+    <Link
+      to={href}
       aria-label="View product"
       style={{ '--notch-color': color } as React.CSSProperties}
-      className={`pointer-events-none absolute flex items-center justify-center size-16 z-30 scale-0 group-hover:scale-100 group-hover:pointer-events-auto transition-transform duration-150 ease-in-out ${notchClass}`}
+      className={`pointer-events-none absolute flex items-center justify-center size-16 z-30 scale-0 group-hover:scale-100 group-hover:pointer-events-auto transition-transform duration-150 ease-in-out cursor-pointer ${notchClass}`}
     >
       <svg
         width="32"
@@ -107,11 +108,12 @@ function CornerNotch({ position, href = '#', notchColor }: CornerNotchProps) {
           strokeLinejoin="round"
         />
       </svg>
-    </a>
+    </Link>
   )
 }
 
 export function PlatformSection() {
+  const navigate = useNavigate()
   // Hover states for Lottie animations on Card 3 & 4
   const [isCard3Hovered, setIsCard3Hovered] = useState(false)
   const [isCard4Hovered, setIsCard4Hovered] = useState(false)
@@ -217,9 +219,9 @@ export function PlatformSection() {
 
       <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="text-center max-w-[1280px] mx-auto mb-14 lg:mb-20">
+        <div className="text-center max-w-[1280px] mx-auto mb-12 sm:mb-14 lg:mb-20">
           <h2
-            className="text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.15] lg:leading-[70px] tracking-[-1.1px] text-white font-normal"
+            className="text-[28px] xs:text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.18] lg:leading-[70px] tracking-[-1.1px] text-white font-normal px-2"
             style={{ fontFamily: "'Adamina', Georgia, serif" }}
           >
             End-to-end video delivery &amp; monetization platform
@@ -231,9 +233,12 @@ export function PlatformSection() {
           {/* ======================================================== */}
           {/* Card 1: Host and stream (Left Column - Tall Card)        */}
           {/* ======================================================== */}
-          <div className="lg:row-span-2 relative bg-[#17171a] rounded-[18px] border border-white/5 flex flex-col justify-between overflow-hidden group transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-purple-950/20">
+          <div
+            onClick={() => navigate('/products/ott-platform')}
+            className="lg:row-span-2 relative bg-[#17171a] rounded-[18px] border border-white/5 flex flex-col justify-between overflow-hidden group transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-purple-950/20 cursor-pointer"
+          >
             {/* Top-Right Scooped Corner Notch with Arrow */}
-            <CornerNotch position="top-right" href="#host-stream" notchColor="#2d285a" />
+            <CornerNotch position="top-right" href="/products/ott-platform" notchColor="#2d285a" />
 
             <div className="flex h-full flex-col justify-between pb-8 sm:pb-10">
               <div>
@@ -339,13 +344,16 @@ export function PlatformSection() {
           {/* ======================================================== */}
           {/* Card 2: Manage your video library (Top Right Card)       */}
           {/* ======================================================== */}
-          <div className="relative bg-[#17171a] rounded-[18px] border border-white/5 flex flex-col justify-end overflow-hidden group transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-purple-950/20">
+          <div
+            onClick={() => navigate('/products/video-hosting-cms')}
+            className="relative bg-[#17171a] rounded-[18px] border border-white/5 flex flex-col justify-end overflow-hidden group transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-purple-950/20 cursor-pointer"
+          >
             {/* Top-Left Scooped Corner Notch with Arrow */}
-            <CornerNotch position="top-left" href="#video-library" notchColor="#33306a" />
+            <CornerNotch position="top-left" href="/products/video-hosting-cms" notchColor="#33306a" />
 
-            <div className="w-full flex-1 justify-between gap-4 sm:gap-6 lg:gap-8 flex flex-col md:flex-row items-end pt-12 sm:pt-16">
+            <div className="w-full flex-1 justify-between gap-4 sm:gap-6 lg:gap-8 flex flex-col sm:flex-row items-start sm:items-end pt-12 sm:pt-16">
               {/* Heading & Subtitle (Aligned to Bottom) */}
-              <div className="shrink-0 self-end p-6 sm:p-8 lg:pr-0 lg:pb-8 lg:pl-8 max-w-[240px]">
+              <div className="w-full sm:max-w-[240px] shrink-0 self-start sm:self-end p-6 sm:p-8 lg:pr-0 lg:pb-8 lg:pl-8">
                 <h3 className="text-[22px] sm:text-[26px] xl:text-[28px] font-bold text-white tracking-tight mb-3 whitespace-pre-line">
                   Manage your{'\n'}video library
                 </h3>
@@ -355,7 +363,7 @@ export function PlatformSection() {
               </div>
 
               {/* Animated Interactive Library Widget with Folders & Tilting Video Card */}
-              <div className="relative w-full max-w-[240px] sm:max-w-[250px] shrink-0 self-end p-6 sm:p-8 lg:pt-0 lg:pr-8 lg:pb-8 lg:pl-0">
+              <div className="relative w-full max-w-[240px] sm:max-w-[250px] mx-auto sm:mx-0 shrink-0 self-center sm:self-end p-6 sm:p-8 lg:pt-0 lg:pr-8 lg:pb-8 lg:pl-0">
                 {/* 1. Folders Header Tab with Tilting on Hover */}
                 <img
                   src="/brightcove/tab-1.27ebf415.svg"
@@ -437,12 +445,13 @@ export function PlatformSection() {
           {/* Card 3: Leverage analytics (Middle Right Card)           */}
           {/* ======================================================== */}
           <div
+            onClick={() => navigate('/products/ai-analytics')}
             onMouseEnter={() => setIsCard3Hovered(true)}
             onMouseLeave={() => setIsCard3Hovered(false)}
-            className="relative bg-[#17171a] rounded-[18px] border border-white/5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between overflow-hidden group transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-purple-950/20 min-h-[320px]"
+            className="relative bg-[#17171a] rounded-[18px] border border-white/5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between overflow-hidden group transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-purple-950/20 min-h-[320px] cursor-pointer"
           >
             {/* Top-Left Scooped Corner Notch with Arrow */}
-            <CornerNotch position="top-left" href="#analytics" notchColor="#231f47" />
+            <CornerNotch position="top-left" href="/products/ai-analytics" notchColor="#231f47" />
 
             <div className="justify-between gap-6 sm:gap-8 lg:flex items-center h-full">
               {/* Heading & Subtitle */}
@@ -470,12 +479,13 @@ export function PlatformSection() {
           {/* Card 4: Monetize your content (Bottom Full Width Card)   */}
           {/* ======================================================== */}
           <div
+            onClick={() => navigate('/products/monetization')}
             onMouseEnter={() => setIsCard4Hovered(true)}
             onMouseLeave={() => setIsCard4Hovered(false)}
-            className="lg:col-span-2 relative bg-[#17171a] rounded-[18px] border border-white/5 p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 overflow-hidden group transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-purple-950/20"
+            className="lg:col-span-2 relative bg-[#17171a] rounded-[18px] border border-white/5 p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 overflow-hidden group transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-purple-950/20 cursor-pointer"
           >
             {/* Bottom-Left Scooped Corner Notch with Arrow */}
-            <CornerNotch position="bottom-left" href="#monetize" notchColor="#131224" />
+            <CornerNotch position="bottom-left" href="/products/monetization" notchColor="#131224" />
 
             {/* Heading & Subtitle */}
             <div className="max-w-md pb-4 lg:pb-0 pl-0 lg:pl-10 shrink-0">

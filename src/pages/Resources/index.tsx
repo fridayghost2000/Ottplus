@@ -42,21 +42,21 @@ export default function ResourcesPage() {
             transition={{ duration: 0.55, ease: 'easeOut' }}
             className="relative z-10 w-full max-w-[1405px] mx-auto"
           >
-            <div className="max-w-4xl mx-auto text-center space-y-6 py-10 sm:py-16 lg:py-24">
+            <div className="max-w-4xl mx-auto text-center space-y-6 py-8 sm:py-16 lg:py-24">
               <h1
-                className="text-[38px] sm:text-[52px] lg:text-[62px] leading-[1.12] tracking-[-1.8px] text-[#faf9f5] font-normal"
+                className="text-[28px] xs:text-[36px] sm:text-[50px] lg:text-[62px] leading-[1.15] tracking-[-1.5px] sm:tracking-[-1.8px] text-[#faf9f5] font-normal break-words"
                 style={{ fontFamily: "'Adamina', Georgia, serif" }}
               >
                 {isCatalogView
                   ? 'OTTFast Resources, Docs & Learning Hub'
                   : activeResource.heroHeadline}
               </h1>
-              <p className="text-[16px] sm:text-[18px] leading-[27px] text-[rgba(250,249,245,0.72)] max-w-2xl mx-auto">
+              <p className="text-[15px] sm:text-[18px] leading-[25px] sm:leading-[27px] text-[rgba(250,249,245,0.72)] max-w-2xl mx-auto">
                 {isCatalogView
                   ? 'Everything you need to launch, customize, and scale your OTT streaming business—documentation, strategy articles, tutorials, and customer case studies.'
                   : activeResource.heroSummary}
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
                 <LiquidMetalButton
                   label="Request Demo"
                   onClick={() => navigate('/request-demo')}
@@ -81,11 +81,11 @@ export default function ResourcesPage() {
           <>
             {/* Key Metrics Strip */}
             <section className="w-full py-10 px-4 sm:px-8 border-t border-white/10">
-              <div className="max-w-[1405px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="max-w-[1405px] mx-auto grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {activeResource.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-2xl bg-[#0b0b10] border border-white/10 px-5 py-4"
+                    className="rounded-2xl bg-[#0b0b10] border border-white/10 px-4 sm:px-5 py-4"
                   >
                     <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-white/50">
                       {m.label}

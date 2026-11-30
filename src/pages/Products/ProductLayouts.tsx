@@ -93,6 +93,46 @@ export const PRODUCT_THEMES: Record<string, ProductThemeConfig> = {
     glowRgba: 'rgba(6, 182, 212, 0.38)',
     heroLayout: 'centered',
   },
+  'iptv-for-operators': {
+    accentHex: '#3B82F6',
+    glowRgba: 'rgba(59, 130, 246, 0.38)',
+    heroLayout: 'centered',
+  },
+  'iptv-for-msos-isps': {
+    accentHex: '#6366F1',
+    glowRgba: 'rgba(99, 102, 241, 0.38)',
+    heroLayout: 'centered',
+  },
+  'iptv-for-governments': {
+    accentHex: '#10B981',
+    glowRgba: 'rgba(16, 185, 129, 0.38)',
+    heroLayout: 'centered',
+  },
+  'iptv-for-broadcast-satellite': {
+    accentHex: '#EC4899',
+    glowRgba: 'rgba(236, 72, 153, 0.38)',
+    heroLayout: 'centered',
+  },
+  'iptv-for-content-owners-syndicators': {
+    accentHex: '#8B5CF6',
+    glowRgba: 'rgba(139, 92, 246, 0.38)',
+    heroLayout: 'centered',
+  },
+  lms: {
+    accentHex: '#F59E0B',
+    glowRgba: 'rgba(245, 158, 11, 0.38)',
+    heroLayout: 'centered',
+  },
+  'appointment-app': {
+    accentHex: '#14B8A6',
+    glowRgba: 'rgba(20, 184, 166, 0.38)',
+    heroLayout: 'centered',
+  },
+  'club-booking-app': {
+    accentHex: '#84CC16',
+    glowRgba: 'rgba(132, 204, 22, 0.38)',
+    heroLayout: 'centered',
+  },
 }
 
 export function ProductUniqueSection({ product }: { product: ProductItemData }) {

@@ -11,7 +11,8 @@ export const ROUTES = {
   INDUSTRIES: '/#industries',
   IPTV: '/#iptv',
   FAQ: '/#faq',
-  CONTACT: '/request-demo',
+  CONTACT: '/contact-sales',
+  CONTACT_SALES: '/contact-sales',
   REQUEST_DEMO: '/request-demo',
   NOT_FOUND: '*',
 } as const

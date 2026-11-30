@@ -31,7 +31,7 @@ const BROADCAST_PILLARS = [
 
 function Glossy3DVisual() {
   return (
-    <div className="relative w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] lg:w-[660px] lg:h-[660px] flex items-center justify-center select-none pointer-events-none">
+    <div className="relative w-[260px] h-[260px] xs:w-[320px] xs:h-[320px] sm:w-[480px] sm:h-[480px] lg:w-[660px] lg:h-[660px] flex items-center justify-center select-none pointer-events-none">
       {/* Photorealistic 3D Brushed-Glass Sculpture (transparent PNG) */}
       <img
         src="/ottfast-images/broadcast-3d-sculpture.png"
@@ -151,7 +151,7 @@ export function ScrollRevealSection() {
               className="absolute inset-x-0 z-20 flex flex-col items-center text-center px-4 pointer-events-none"
             >
               <h2
-                className="text-[40px] sm:text-[62px] lg:text-[84px] leading-[1.08] tracking-[-0.03em] text-white font-light max-w-5xl drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)]"
+                className="text-[32px] xs:text-[42px] sm:text-[62px] lg:text-[84px] leading-[1.08] tracking-[-0.03em] text-white font-light max-w-5xl drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)] px-2"
                 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300 }}
               >
                 How we’re different
