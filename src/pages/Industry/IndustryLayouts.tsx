@@ -34,12 +34,12 @@ export const INDUSTRY_THEMES: Record<string, IndustryThemeConfig> = {
   'education-e-learning': {
     accentHex: '#38BDF8',
     glowRgba: 'rgba(56, 189, 248, 0.38)',
-    heroLayout: 'split-left',
+    heroLayout: 'centered',
   },
   filmmakers: {
     accentHex: '#FBBF24',
     glowRgba: 'rgba(251, 191, 36, 0.36)',
-    heroLayout: 'split-left',
+    heroLayout: 'centered',
   },
   enterprise: {
     accentHex: '#60A5FA',
@@ -49,7 +49,7 @@ export const INDUSTRY_THEMES: Record<string, IndustryThemeConfig> = {
   fitness: {
     accentHex: '#4ADE80',
     glowRgba: 'rgba(74, 222, 128, 0.36)',
-    heroLayout: 'split-left',
+    heroLayout: 'centered',
   },
   sports: {
     accentHex: '#F97316',
@@ -64,7 +64,7 @@ export const INDUSTRY_THEMES: Record<string, IndustryThemeConfig> = {
   youtubers: {
     accentHex: '#F43F5E',
     glowRgba: 'rgba(244, 63, 94, 0.38)',
-    heroLayout: 'split-left',
+    heroLayout: 'centered',
   },
 }
 

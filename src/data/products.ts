@@ -239,6 +239,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Automatically convert source videos into multiple resolutions and bitrates for instant, high-quality playback on any screen or bandwidth condition.',
     heroImage: '/ottfast-images/Group-343.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
     secondaryImage: '/ottfast-images/Group-26.png',
     homepageSectionHref: '/#features',
     homepageSectionLabel: 'Explore Video Tools',
@@ -458,6 +459,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Turn your content into predictable recurring revenue. Support subscriptions, pay-per-view rentals, ad-supported tiers, coupons, and global payment gateways out of the box.',
     heroImage: '/ottfast-images/Group-343.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
     secondaryImage: '/ottfast-images/Group-25.png',
     homepageSectionHref: '/#platform',
     homepageSectionLabel: 'See Monetization Engine',
@@ -552,6 +554,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Protect your premium movies, courses, and live broadcasts from piracy and unauthorized sharing with studio-grade DRM, token authentication, geo-blocking, and watermarking.',
     heroImage: '/ottfast-images/Group-26.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
     secondaryImage: '/ottfast-images/Group-27.png',
     homepageSectionHref: '/#features',
     homepageSectionLabel: 'See Security Section',
@@ -595,6 +598,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Increase watch time and retention with AI-driven content recommendations, while tracking subscriber growth, engagement heatmaps, and real-time ROI from one analytics suite.',
     heroImage: '/ottfast-images/Group-28.png',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
     secondaryImage: '/ottfast-images/Group-29.png',
     homepageSectionHref: '/#platform',
     homepageSectionLabel: 'Explore Analytics Suite',

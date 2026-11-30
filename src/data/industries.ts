@@ -16,6 +16,7 @@ export interface IndustryItemData {
   heroHeadline: string
   heroSummary: string
   heroImage: string
+  heroBgImage?: string
   secondaryImage: string
   homepageSectionHref: string
   homepageSectionLabel: string
@@ -83,6 +84,7 @@ export const INDUSTRIES_DATA: IndustryItemData[] = [
     heroSummary:
       'Create smart on-demand classes for your enrolled students, stream live lectures, and expand the scope of your courses on a completely online platform supported by sustainable monetization.',
     heroImage: '/sectors/education.jpg',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
     secondaryImage: '/sectors/education.jpg',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'View Business Sectors',
@@ -131,6 +133,7 @@ export const INDUSTRIES_DATA: IndustryItemData[] = [
     heroSummary:
       'Launch, manage, and stream movies, web series, and TV shows globally with multi-model monetization (SVOD, TVOD, AVOD, PPV) and studio-grade DRM content protection.',
     heroImage: '/sectors/filmmakers.jpg',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
     secondaryImage: '/sectors/filmmakers.jpg',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'View Business Sectors',
@@ -227,6 +230,7 @@ export const INDUSTRIES_DATA: IndustryItemData[] = [
     heroSummary:
       'Establish your online fitness studio in minutes with an all-encompassing video monetization platform—delivering HD workout programs worldwide with zero commission.',
     heroImage: '/sectors/fitness.jpg',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
     secondaryImage: '/sectors/fitness.jpg',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'View Business Sectors',
@@ -371,6 +375,7 @@ export const INDUSTRIES_DATA: IndustryItemData[] = [
     heroSummary:
       'Celebrate exclusivity with your own full-featured video channel. Stop relying on third-party algorithms and keep your profits with 0% commission and total creative control.',
     heroImage: '/sectors/youtubers.jpg',
+    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
     secondaryImage: '/sectors/youtubers.jpg',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'View Business Sectors',

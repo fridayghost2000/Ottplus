@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 export interface LiquidMetalButtonProps {
   label?: string;
   onClick?: () => void;
+  type?: "button" | "submit" | "reset";
   viewMode?: "text" | "icon";
   width?: number;
   height?: number;
@@ -15,6 +16,7 @@ export interface LiquidMetalButtonProps {
 export function LiquidMetalButton({
   label = "Get Started",
   onClick,
+  type = "button",
   viewMode = "text",
   width: customWidth,
   height: customHeight,
@@ -316,6 +318,7 @@ export function LiquidMetalButton({
           {/* Interactive Button Click Area with Ripples */}
           <button
             ref={buttonRef}
+            type={type}
             onClick={handleClick}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}

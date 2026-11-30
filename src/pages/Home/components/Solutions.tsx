@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, type TransitionEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { LiquidMetalButton } from '@/components/ui/liquid-metal-button'
 
 interface SolutionItem {
@@ -54,6 +55,7 @@ const loopedSolutions: SolutionItem[] = [
 ]
 
 export function Solutions() {
+  const navigate = useNavigate()
   const [trackIndex, setTrackIndex] = useState(CLONE_COUNT)
   const [isTransitionEnabled, setIsTransitionEnabled] = useState(true)
   const [isDesktop, setIsDesktop] = useState(true)
@@ -160,10 +162,7 @@ export function Solutions() {
             <div className="pt-2">
               <LiquidMetalButton
                 label="Contact Sales"
-                onClick={() => {
-                  const el = document.getElementById('contact')
-                  el?.scrollIntoView({ behavior: 'smooth' })
-                }}
+                onClick={() => navigate('/request-demo')}
               />
             </div>
           </div>

@@ -49,7 +49,7 @@ export default function ProductsPage() {
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <LiquidMetalButton
                     label="Request Demo"
-                    onClick={() => navigate('/#contact')}
+                    onClick={() => navigate('/request-demo')}
                   />
                   <Link
                     to="/#platform"
@@ -120,7 +120,7 @@ export default function ProductsPage() {
                   <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                     <LiquidMetalButton
                       label="Request Demo"
-                      onClick={() => navigate('/#contact')}
+                      onClick={() => navigate('/request-demo')}
                     />
                     <Link
                       to={activeProduct.homepageSectionHref}
@@ -161,7 +161,7 @@ export default function ProductsPage() {
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                       <LiquidMetalButton
                         label="Request Demo"
-                        onClick={() => navigate('/#contact')}
+                        onClick={() => navigate('/request-demo')}
                       />
                       <Link
                         to={activeProduct.homepageSectionHref}

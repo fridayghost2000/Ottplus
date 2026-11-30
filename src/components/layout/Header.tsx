@@ -195,32 +195,32 @@ const RESOURCE_SECTIONS: ProductSection[] = [
     items: [
       {
         title: 'Docs',
-        href: '#resources',
+        href: '/resources/docs',
         icon: <Terminal className={ICON_CLASS} strokeWidth={1.65} />,
       },
       {
         title: 'Why OTTFast',
-        href: '#resources',
+        href: '/resources/why-ottfast',
         icon: <Lightbulb className={ICON_CLASS} strokeWidth={1.65} />,
       },
       {
         title: 'Blog',
-        href: '#resources',
+        href: '/resources/blog',
         icon: <Newspaper className={ICON_CLASS} strokeWidth={1.65} />,
       },
       {
         title: 'Learn',
-        href: '#resources',
+        href: '/resources/learn',
         icon: <Megaphone className={ICON_CLASS} strokeWidth={1.65} />,
       },
       {
         title: 'Tutorials',
-        href: '#resources',
+        href: '/resources/tutorials',
         icon: <Users className={ICON_CLASS} strokeWidth={1.65} />,
       },
       {
         title: 'Case Studies',
-        href: '#resources',
+        href: '/resources/case-studies',
         icon: <BookOpen className={ICON_CLASS} strokeWidth={1.65} />,
       },
     ],
@@ -340,12 +340,12 @@ export function Header() {
             </button>
           </div>
 
-          <a
-            href="#pricing"
+          <Link
+            to="/pricing"
             className="text-white hover:text-white/80 transition-colors whitespace-nowrap"
           >
             Pricing
-          </a>
+          </Link>
 
           <div
             ref={resourcesTriggerRef}
@@ -375,7 +375,7 @@ export function Header() {
         {/* Right: Project-Themed Action Buttons (Desktop) */}
         <div className="hidden md:flex items-center gap-3.5 shrink-0">
           <Link
-            to="/#contact"
+            to="/request-demo"
             className="px-4 py-1.5 rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/35 text-white text-[13.5px] font-medium transition-all whitespace-nowrap"
           >
             Get a demo
@@ -673,17 +673,17 @@ export function Header() {
               </div>
             )
           })}
-          <a
-            href="#pricing"
+          <Link
+            to="/pricing"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-[15px] font-medium text-white hover:text-[#A48AFB]"
           >
             Pricing
-          </a>
+          </Link>
 
           <div className="pt-3 border-t border-white/10 flex flex-col gap-2.5">
             <Link
-              to="/#contact"
+              to="/request-demo"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full text-center px-4 py-2.5 rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.1] text-white text-[14px] font-medium transition-all"
             >

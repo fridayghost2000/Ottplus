@@ -65,7 +65,7 @@ export default function IndustryPage() {
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <LiquidMetalButton
                     label="Request Demo"
-                    onClick={() => navigate('/#contact')}
+                    onClick={() => navigate('/request-demo')}
                   />
                   <Link
                     to="/#industries"
@@ -90,21 +90,37 @@ export default function IndustryPage() {
         ) : (
           /* Distinct Hero Composition per Industry (matching ProductsPage) */
           <section className="relative w-full bg-black min-h-[520px] sm:min-h-[600px] lg:min-h-[680px] flex items-center pt-[120px] sm:pt-[140px] pb-20 lg:pb-28 px-4 sm:px-8 overflow-hidden">
-            {/* Animated neon curved light pillars arch & warm gold/accent glow (matching ProductsPage) */}
-            <motion.img
-              src="/figma-assets/s1_blades.png"
-              alt=""
-              animate={{ scale: [1, 1.04, 1], opacity: [0.28, 0.42, 0.28] }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
-            />
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background: `radial-gradient(ellipse 65% 55% at 50% 20%, rgba(243, 193, 44, 0.08), transparent 65%), radial-gradient(ellipse 55% 50% at 25% 55%, ${theme.glowRgba}, transparent 70%)`,
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black pointer-events-none" />
+            {activeIndustry.heroBgImage ? (
+              <>
+                <motion.img
+                  src={activeIndustry.heroBgImage}
+                  alt=""
+                  animate={{ scale: [1.02, 1.06, 1.02] }}
+                  transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute inset-0 w-full h-full object-cover object-right opacity-90 pointer-events-none select-none"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-transparent pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black to-transparent pointer-events-none" />
+              </>
+            ) : (
+              <>
+                {/* Animated neon curved light pillars arch & warm gold/accent glow (matching ProductsPage) */}
+                <motion.img
+                  src="/figma-assets/s1_blades.png"
+                  alt=""
+                  animate={{ scale: [1, 1.04, 1], opacity: [0.28, 0.42, 0.28] }}
+                  transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
+                />
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background: `radial-gradient(ellipse 65% 55% at 50% 20%, rgba(243, 193, 44, 0.08), transparent 65%), radial-gradient(ellipse 55% 50% at 25% 55%, ${theme.glowRgba}, transparent 70%)`,
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black pointer-events-none" />
+              </>
+            )}
 
             <motion.div
               key={activeIndustry.slug}
@@ -127,7 +143,7 @@ export default function IndustryPage() {
                   <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                     <LiquidMetalButton
                       label="Request Demo"
-                      onClick={() => navigate('/#contact')}
+                      onClick={() => navigate('/request-demo')}
                     />
                     <Link
                       to={activeIndustry.homepageSectionHref}
@@ -163,7 +179,7 @@ export default function IndustryPage() {
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                       <LiquidMetalButton
                         label="Request Demo"
-                        onClick={() => navigate('/#contact')}
+                        onClick={() => navigate('/request-demo')}
                       />
                       <Link
                         to={activeIndustry.homepageSectionHref}

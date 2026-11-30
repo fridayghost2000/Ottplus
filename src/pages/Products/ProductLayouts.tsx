@@ -46,7 +46,7 @@ export const PRODUCT_THEMES: Record<string, ProductThemeConfig> = {
   'video-transcoding': {
     accentHex: '#FBBF24',
     glowRgba: 'rgba(251, 191, 36, 0.35)',
-    heroLayout: 'split-left',
+    heroLayout: 'centered',
   },
   'live-conferencing': {
     accentHex: '#F43F5E',
@@ -71,7 +71,7 @@ export const PRODUCT_THEMES: Record<string, ProductThemeConfig> = {
   monetization: {
     accentHex: '#4ADE80',
     glowRgba: 'rgba(74, 222, 128, 0.36)',
-    heroLayout: 'split-left',
+    heroLayout: 'centered',
   },
   iptv: {
     accentHex: '#3B82F6',
@@ -81,12 +81,12 @@ export const PRODUCT_THEMES: Record<string, ProductThemeConfig> = {
   'drm-security': {
     accentHex: '#FB7185',
     glowRgba: 'rgba(251, 113, 133, 0.38)',
-    heroLayout: 'split-left',
+    heroLayout: 'centered',
   },
   'ai-analytics': {
     accentHex: '#818CF8',
     glowRgba: 'rgba(129, 140, 248, 0.38)',
-    heroLayout: 'split-left',
+    heroLayout: 'centered',
   },
   'global-cdn': {
     accentHex: '#06B6D4',

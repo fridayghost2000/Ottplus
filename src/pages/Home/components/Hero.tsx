@@ -1,6 +1,9 @@
+import { useNavigate } from 'react-router-dom'
 import { LiquidMetalButton } from '@/components/ui/liquid-metal-button'
 
 export function Hero() {
+  const navigate = useNavigate()
+
   return (
     <section className="relative w-full bg-black text-[#faf9f5] pt-[80px] sm:pt-[90px] pb-[30px] px-3 sm:px-6 overflow-hidden">
       {/* Top Header Area: Heading & Subtitle / CTA */}
@@ -26,10 +29,7 @@ export function Hero() {
           <div>
             <LiquidMetalButton
               label="Contact Sales"
-              onClick={() => {
-                const el = document.getElementById('contact')
-                el?.scrollIntoView({ behavior: 'smooth' })
-              }}
+              onClick={() => navigate('/request-demo')}
             />
           </div>
         </div>
