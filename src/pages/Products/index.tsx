@@ -63,7 +63,7 @@ export default function ProductsPage() {
 
               <div className="lg:col-span-6">
                 <Visual5D
-                  src="/ottfast-images/ott-platform-5d.png"
+                  src="/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif"
                   alt="OTTFast All-in-One OTT Suite"
                   glowColor="rgba(164, 138, 251, 0.38)"
                   maxHeightClass="max-h-[480px]"

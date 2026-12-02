@@ -33,7 +33,7 @@ const SECTOR_ROWS: SectorItem[][] = [
       title: 'OTTFAST FOR FILMMAKERS',
       description:
         'Create Your Own Personalized Movie Streaming Platform to Make Unlimited Revenue through Videos...',
-      image: '/sectors/filmmakers.jpg',
+      image: '/ottfast-images/event-video-shooting%201.jpg',
       href: '/industries/filmmakers',
     },
     {

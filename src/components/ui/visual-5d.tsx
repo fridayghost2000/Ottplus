@@ -220,7 +220,7 @@ export function HlsPlayer5D() {
           <div className="relative aspect-[16/10] w-full rounded-[8px] overflow-hidden bg-black ring-1 ring-white/10">
             <video
               src="/videos/15640303_1080_1920_60fps.mp4"
-              poster="/sectors/filmmakers.jpg"
+              poster="/ottfast-images/event-video-shooting%201.jpg"
               autoPlay
               muted
               loop

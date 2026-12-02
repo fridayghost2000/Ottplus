@@ -86,7 +86,7 @@ export default function ContactSalesPage() {
         {/* Centered Hero Section (matching /products/video-hosting-cms) */}
         <section className="relative w-full bg-black min-h-[520px] sm:min-h-[600px] lg:min-h-[680px] flex items-center pt-[120px] sm:pt-[140px] pb-20 lg:pb-28 px-4 sm:px-8 overflow-hidden">
           <motion.img
-            src="/ottfast-images/cms-hero-bg.jpg"
+            src="/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png"
             alt=""
             animate={{ scale: [1.02, 1.06, 1.02] }}
             transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}

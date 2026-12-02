@@ -106,7 +106,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Launch Your Own Branded OTT Streaming Platform',
     heroSummary:
       'Deliver top-notch VoD and live content across web, mobile, and Smart TVs under your own brand with full ownership, 150+ built-in features, and cloud or on-premise deployment.',
-    heroImage: '/ottfast-images/ott-platform-5d.png',
+    heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
     heroBgImage: '/ottfast-images/ott-platform-bg.jpg',
     secondaryImage: '/ottfast-images/ott-upscale-5d.png',
     homepageSectionHref: '/#platform',
@@ -150,8 +150,8 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Professional-Grade Video Hosting & Content Management',
     heroSummary:
       'Manage all your media assets in one centralized dashboard. Upload, store, organize, edit metadata, schedule releases, and track content performance effortlessly.',
-    heroImage: '/ottfast-images/cms-hero-bg.jpg',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     hideHeroVisual: true,
     secondaryImage: '/ottfast-images/cloud-hosting-5d.png',
     homepageSectionHref: '/#platform',
@@ -195,7 +195,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Buffer-Free HTML5 & HLS Media Player',
     heroSummary:
       'Deliver smooth, adaptive playback across desktops, smartphones, tablets, and Smart TVs with a lightweight, customizable HTML5/HLS player built for zero-lag viewing.',
-    heroImage: '/sectors/filmmakers.jpg',
+    heroImage: '/ottfast-images/event-video-shooting%201.jpg',
     secondaryImage: '/ottfast-images/ott-upscale-5d.png',
     homepageSectionHref: '/#features',
     homepageSectionLabel: 'View Player Capabilities',
@@ -238,8 +238,8 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Scalable & Flexible Cloud Video Transcoding',
     heroSummary:
       'Automatically convert source videos into multiple resolutions and bitrates for instant, high-quality playback on any screen or bandwidth condition.',
-    heroImage: '/ottfast-images/Group-343.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroImage: '/ottfast-images/video-editing-musthaves-04%201.avif',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-26.png',
     homepageSectionHref: '/#features',
     homepageSectionLabel: 'Explore Video Tools',
@@ -329,7 +329,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Custom Web, iOS & Android OTT Applications',
     heroSummary:
       'Reach viewers everywhere with native iOS and Android apps alongside a responsive web streaming portal—complete with offline downloads, push notifications, and in-app billing.',
-    heroImage: '/ottfast-images/ott-platform-5d.png',
+    heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
     secondaryImage: '/ottfast-images/Group-28.png',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'Explore App Solutions',
@@ -373,7 +373,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Deliver interactive education, live lectures, secure course streaming, student assessments, and automated certificate generation on a fully customized white-label e-learning platform.',
     heroImage: '/ottfast-images/Group-26.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-27.png',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'See LMS Platform',
@@ -417,7 +417,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Power your professional services with automated calendar booking, integrated video consultations, real-time client notifications, and secure multi-currency payment processing.',
     heroImage: '/ottfast-images/Group-341.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-29.png',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'See Booking System',
@@ -460,8 +460,8 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'All-in-One Sports Club & Facility Booking Platform',
     heroSummary:
       'Streamline court and turf reservations, membership tier passes, tournament brackets, and live event streaming for sports clubs, wellness resorts, and recreational communities.',
-    heroImage: '/ottfast-images/ott-platform-5d.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/ott-upscale-5d.png',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'See Club Platform',
@@ -590,8 +590,8 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Flexible Video Monetization & Payment Gateways',
     heroSummary:
       'Turn your content into predictable recurring revenue. Support subscriptions, pay-per-view rentals, ad-supported tiers, coupons, and global payment gateways out of the box.',
-    heroImage: '/ottfast-images/Group-343.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroImage: '/ottfast-images/video-editing-musthaves-04%201.avif',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-25.png',
     homepageSectionHref: '/#platform',
     homepageSectionLabel: 'See Monetization Engine',
@@ -636,7 +636,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Enterprise IPTV Solutions for Every Operator & Venue',
     heroSummary:
       'Deliver reliable, high-definition IP television across managed networks and public internet—purpose-built for Hotels, Content Syndicators, Governments, Broadcast/Satellite, MSOs/ISPs, and Operators.',
-    heroImage: '/ottfast-images/ott-platform-5d.png',
+    heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
     heroBgImage: '/ottfast-images/ott-platform-bg.jpg',
     secondaryImage: '/ottfast-images/ott-upscale-5d.png',
     homepageSectionHref: '/#industries',
@@ -685,8 +685,8 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'IPTV Services & Infrastructure for Telecom Operators',
     heroSummary:
       'With little cost, reach your audience and distribute your content to any device, anywhere in the world. Deliver unmatched speed, top-tier video quality, multi-CDN scale, and safeguard your linear & on-demand channels.',
-    heroImage: '/ottfast-images/ott-platform-5d.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/ott-upscale-5d.png',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'Explore Operator Solutions',
@@ -730,7 +730,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Modernize outmoded video distribution with turnkey multi-screen streaming for mobile, tablets, and Smart TVs. Deliver interactive services like Live TV, VOD, catch-up, and cloud DVR to subscribers on and off your network.',
     heroImage: '/ottfast-images/Group-26.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-27.png',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'See ISP Capabilities',
@@ -773,8 +773,8 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Secure IPTV & Video Streaming for Government & Defense',
     heroSummary:
       'Keep your citizens, agency personnel, and defense divisions updated locally, nationally, or across international borders with ultra-secure live TV, emergency broadcasts, and encrypted on-demand video repositories.',
-    heroImage: '/ottfast-images/ott-platform-5d.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/ott-upscale-5d.png',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'Explore Public Sector Tech',
@@ -818,7 +818,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Expand beyond satellite footprints to capture new audiences worldwide. Transform legacy DTH, DVB-S/S2, and SDI feeds into broadcast-grade IP streams with cloud DVR, catch-up TV, and dynamic server-side ad insertion.',
     heroImage: '/ottfast-images/Group-341.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-29.png',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'See Broadcast Migration',
@@ -861,8 +861,8 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Global IPTV Playout & Syndication for Content Owners',
     heroSummary:
       'We provide a top-notch streaming experience that scales with you as you expand your consumer base. Monetize your linear & VOD libraries worldwide with cloud playout, multi-DRM security, and automated FAST channel distribution.',
-    heroImage: '/ottfast-images/ott-platform-5d.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/ott-upscale-5d.png',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'See Syndication Pipeline',
@@ -906,7 +906,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Protect your premium movies, courses, and live broadcasts from piracy and unauthorized sharing with studio-grade DRM, token authentication, geo-blocking, and watermarking.',
     heroImage: '/ottfast-images/Group-26.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-27.png',
     homepageSectionHref: '/#features',
     homepageSectionLabel: 'See Security Section',
@@ -950,7 +950,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Increase watch time and retention with AI-driven content recommendations, while tracking subscriber growth, engagement heatmaps, and real-time ROI from one analytics suite.',
     heroImage: '/ottfast-images/Group-28.png',
-    heroBgImage: '/ottfast-images/cms-hero-bg.jpg',
+    heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-29.png',
     homepageSectionHref: '/#platform',
     homepageSectionLabel: 'Explore Analytics Suite',
@@ -994,7 +994,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Deliver crisp, lag-free video to viewers anywhere in the world. Our globally distributed CDN architecture caches content close to your audience for instant start times.',
     heroImage: '/ottfast-images/Group-342.png',
-    secondaryImage: '/ottfast-images/Group-343.png',
+    secondaryImage: '/ottfast-images/video-editing-musthaves-04%201.avif',
     homepageSectionHref: '/#platform',
     homepageSectionLabel: 'Explore Delivery Network',
     highlights: [
