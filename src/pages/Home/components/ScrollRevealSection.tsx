@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Globe, Layers, MonitorPlay, Radio, Zap } from 'lucide-react'
 
@@ -46,7 +46,15 @@ export function ScrollRevealSection() {
   const stageRef = useRef<HTMLDivElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
   const [hoveredRow, setHoveredRow] = useState<number | null>(null)
+  const [isMobile, setIsMobile] = useState(false)
   const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768)
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -165,11 +173,11 @@ export function ScrollRevealSection() {
       <motion.div
         ref={sheetRef}
         style={{
-          width: prefersReducedMotion ? '100%' : sheetWidth,
-          borderTopLeftRadius: prefersReducedMotion ? '0px' : sheetRadius,
-          borderTopRightRadius: prefersReducedMotion ? '0px' : sheetRadius,
+          width: prefersReducedMotion || isMobile ? '100%' : sheetWidth,
+          borderTopLeftRadius: prefersReducedMotion || isMobile ? '0px' : sheetRadius,
+          borderTopRightRadius: prefersReducedMotion || isMobile ? '0px' : sheetRadius,
         }}
-        className="relative z-30 -mt-[16vh] mx-auto bg-black py-20 lg:py-28 px-4 sm:px-8 overflow-hidden"
+        className="relative z-30 -mt-[16vh] mx-auto bg-black pt-14 pb-8 sm:pt-20 sm:pb-12 lg:py-28 px-4 sm:px-8 overflow-hidden"
       >
         <div className="max-w-[1160px] mx-auto">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 lg:mb-20 space-y-5">
@@ -193,7 +201,7 @@ export function ScrollRevealSection() {
                 <div
                   key={item.title}
                   onMouseEnter={() => setHoveredRow(idx)}
-                  className="group relative py-7 lg:py-8 px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center cursor-pointer overflow-hidden"
+                  className="group relative py-6 sm:py-7 lg:py-8 px-2.5 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-8 items-center cursor-pointer overflow-hidden"
                 >
                   {/* PremierCS gliding purple ambient glow on row hover */}
                   {isHovered && (
@@ -209,9 +217,9 @@ export function ScrollRevealSection() {
                     />
                   )}
 
-                  <div className="relative z-10 md:col-span-6 flex items-center gap-5 sm:gap-7">
+                  <div className="relative z-10 md:col-span-6 flex items-center gap-3.5 sm:gap-7">
                     <div
-                      className={`size-10 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      className={`size-9 sm:size-10 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
                         isHovered
                           ? 'bg-[#6D28D9] text-white shadow-[0_0_24px_rgba(124,58,237,0.65)] scale-105'
                           : 'bg-transparent text-white/45'
@@ -220,7 +228,7 @@ export function ScrollRevealSection() {
                       <Icon className="size-5" strokeWidth={1.6} />
                     </div>
                     <h3
-                      className={`text-[21px] sm:text-[26px] lg:text-[28px] leading-[1.2] font-light tracking-[-0.015em] transition-all duration-300 ${
+                      className={`text-[16px] xs:text-[17.5px] sm:text-[26px] lg:text-[28px] leading-[1.25] sm:leading-[1.2] font-light tracking-[-0.015em] transition-all duration-300 ${
                         isHovered ? 'text-white translate-x-1' : 'text-white/90'
                       }`}
                     >

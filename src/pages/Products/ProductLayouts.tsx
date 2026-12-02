@@ -388,7 +388,7 @@ function PlayerStageSection() {
               className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-[0_28px_70px_rgba(45,212,191,0.28)]"
             >
               <video
-                src="/videos/bento-yellow.mp4"
+                src="/videos/3725914-uhd_4096_2160_24fps.mp4"
                 autoPlay
                 muted
                 loop

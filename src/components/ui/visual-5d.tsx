@@ -11,6 +11,7 @@ interface Visual5DProps {
   maxHeightClass?: string
   blendScreen?: boolean
   spaceFloat?: boolean
+  isStatic?: boolean
 }
 
 /**
@@ -26,6 +27,7 @@ export function Visual5D({
   maxHeightClass = 'max-h-[420px]',
   blendScreen = false,
   spaceFloat = false,
+  isStatic = false,
 }: Visual5DProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mouseX = useMotionValue(0)
@@ -39,6 +41,29 @@ export function Visual5D({
     stiffness: 180,
     damping: 20,
   })
+
+  if (isStatic) {
+    return (
+      <div className={`relative flex items-center justify-center select-none ${className}`}>
+        <div
+          className="absolute inset-8 rounded-full blur-3xl pointer-events-none opacity-55"
+          style={{
+            background: `radial-gradient(circle at 50% 50%, ${glowColor}, transparent 70%)`,
+          }}
+        />
+        <div className="relative z-10 w-full flex items-center justify-center">
+          <img
+            src={src}
+            alt={alt}
+            style={{ filter: `drop-shadow(0 22px 45px ${glowColor})` }}
+            className={`w-full ${maxHeightClass} h-auto object-contain mx-auto ${
+              blendScreen ? 'mix-blend-screen' : ''
+            }`}
+          />
+        </div>
+      </div>
+    )
+  }
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return
@@ -194,7 +219,7 @@ export function HlsPlayer5D() {
           {/* Laptop Display */}
           <div className="relative aspect-[16/10] w-full rounded-[8px] overflow-hidden bg-black ring-1 ring-white/10">
             <video
-              src="/videos/bento-green.mp4"
+              src="/videos/15640303_1080_1920_60fps.mp4"
               poster="/sectors/filmmakers.jpg"
               autoPlay
               muted

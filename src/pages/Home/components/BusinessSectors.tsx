@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 
 interface SectorItem {
   label: string
@@ -83,7 +84,7 @@ export function BusinessSectors() {
   const [hoveredRowCard, setHoveredRowCard] = useState<[number, number] | null>(null)
 
   return (
-    <section id="industries" className="relative w-full bg-black py-20 lg:py-24 overflow-hidden">
+    <section id="industries" className="relative w-full bg-black pt-8 pb-14 sm:pt-14 sm:pb-20 lg:py-24 overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading & Subtitle */}
         <div className="text-center max-w-4xl mx-auto mb-10 lg:mb-12">
@@ -127,10 +128,10 @@ export function BusinessSectors() {
                     {/* Overlay (darkens on hover for crisp white text) */}
                     <div className="absolute inset-0 bg-black/30 md:bg-black/20 group-hover:bg-black/60 transition-colors duration-300" />
 
-                    {/* Bottom Sector Heading (visible by default, hidden across the whole row when any card in that row is hovered) */}
+                    {/* Bottom Sector Heading (always visible on mobile with arrow; hidden on desktop row hover) */}
                     <div
-                      className={`hidden md:flex absolute inset-x-0 bottom-0 z-10 items-end px-5 pb-4 pt-12 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none transition-opacity duration-200 ${
-                        isRowHovered ? 'opacity-0' : 'opacity-100'
+                      className={`flex absolute inset-x-0 bottom-0 z-10 items-center md:items-end justify-between gap-3 px-5 pb-4 pt-12 bg-gradient-to-t from-black/90 via-black/45 to-transparent transition-opacity duration-200 ${
+                        isRowHovered ? 'md:opacity-0' : 'opacity-100'
                       }`}
                     >
                       <span
@@ -139,15 +140,18 @@ export function BusinessSectors() {
                       >
                         {sector.label}
                       </span>
+                      <span className="md:hidden size-8 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white shrink-0">
+                        <ArrowUpRight className="size-4" />
+                      </span>
                     </div>
 
-                    {/* Centered Overlay Text: instant fade-out on leave, smooth delayed reveal on hover */}
-                    <div className="relative z-10 h-full w-full flex flex-col items-center justify-center text-center px-6 py-8">
+                    {/* Centered Overlay Text (Desktop hover only) */}
+                    <div className="hidden md:flex relative z-10 h-full w-full flex-col items-center justify-center text-center px-6 py-8">
                       <div
                         className={`max-w-md transition-all ${
                           isCardHovered
                             ? 'opacity-100 translate-y-0 duration-300 delay-200'
-                            : 'opacity-100 md:opacity-0 md:translate-y-3 duration-100 delay-0'
+                            : 'opacity-0 translate-y-3 duration-100 delay-0'
                         }`}
                       >
                         <h3 className="text-[18px] sm:text-[20px] font-bold text-white tracking-tight uppercase mb-2.5">

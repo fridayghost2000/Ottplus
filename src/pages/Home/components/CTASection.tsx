@@ -2,12 +2,12 @@ import { LiquidMetalButton } from '@/components/ui/liquid-metal-button'
 
 export function CTASection() {
   return (
-    <section className="relative w-full bg-black pt-8 lg:pt-12 pb-14 lg:pb-20 overflow-hidden">
+    <section className="relative w-full bg-black pt-2 sm:pt-6 lg:pt-12 pb-12 lg:pb-20 overflow-hidden">
       <div className="max-w-[1870px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative w-full h-[420px] sm:h-[460px] lg:h-[520px] rounded-[24px] overflow-hidden border border-white/10 shadow-2xl flex flex-col items-center justify-center">
           {/* Background Resort Image */}
           <img
-            src="/figma-assets/s7_bg.png"
+            src="/ottfast-images/Dramatic Magenta Rainbow Highway.png"
             alt="Video Engagement Background"
             className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
           />

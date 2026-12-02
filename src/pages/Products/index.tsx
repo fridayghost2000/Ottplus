@@ -145,6 +145,7 @@ export default function ProductsPage() {
                         alt={activeProduct.title}
                         glowColor={theme.glowRgba}
                         maxHeightClass="max-h-[430px]"
+                        isStatic={activeProduct.slug === 'ott-platform'}
                       />
                     )}
                   </div>

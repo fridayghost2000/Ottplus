@@ -15,28 +15,28 @@ const solutionsList: SolutionItem[] = [
     subtitle: 'Studio',
     description:
       'Content monetization to fit any brand or company with advertising, subscription, and transactional video on demand offerings.',
-    bgImage: '/figma-assets/s4_sol1.png',
+    bgImage: '/ottfast-images/pexels-brunomassao-2873486.jpg',
   },
   {
     title: 'Communications',
     subtitle: 'Studio',
     description:
       'Transform your enterprise wide communication by incorporating videos into your strategy.',
-    bgImage: '/figma-assets/s4_sol2.png',
+    bgImage: '/ottfast-images/pexels-abdellahbnz-33923596.jpg',
   },
   {
     title: 'Marketing',
     subtitle: 'Studio',
     description:
       'All the tools you need to power your brand through video. Control your viewer experience, edit videos with precision, and maximize reach.',
-    bgImage: '/figma-assets/s4_sol3.png',
+    bgImage: '/ottfast-images/pexels-garrison-gao-56316964-31165586.jpg',
   },
   {
     title: 'Beacon',
     subtitle: 'Studio',
     description:
       'Quickly build and launch compelling app experiences on all major platforms and devices.',
-    bgImage: '/figma-assets/s4_sol4.png',
+    bgImage: '/ottfast-images/pexels-nathanjhilton-17500629.jpg',
   },
   {
     title: 'Zencoder',
@@ -114,7 +114,7 @@ export function Solutions() {
   }
 
   return (
-    <section id="solutions" className="relative w-full bg-black py-20 lg:py-28 overflow-hidden">
+    <section id="solutions" className="relative w-full bg-black pt-14 pb-10 sm:pt-20 sm:pb-14 lg:py-28 overflow-hidden">
       {/* Inverted Border Scoop Styles for Solutions Card Bottom-Right Notch */}
       <style>{`
         .bc-sol-notch-br {

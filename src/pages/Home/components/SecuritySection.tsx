@@ -15,7 +15,7 @@ export function SecuritySection() {
           {/* Left Security Graphic / Shield */}
           <div className="relative z-10 w-full lg:w-1/2 flex items-center justify-center">
             <img
-              src="/figma-assets/s6_shield.png"
+              src="/ottfast-images/Transparent%20Microphone%20UI%20Photo%20Cutout.png"
               alt="Enterprise Security Shield"
               className="w-full max-w-[540px] h-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
             />

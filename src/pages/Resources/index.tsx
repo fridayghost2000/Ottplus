@@ -222,12 +222,6 @@ export default function ResourcesPage() {
                   className="group rounded-2xl bg-[#111111]/45 border border-white/[0.05] p-6 flex flex-col justify-between gap-4 transition-colors"
                 >
                   <div className="space-y-2.5">
-                    <div
-                      className="text-[11px] font-bold uppercase tracking-[0.08em]"
-                      style={{ color: res.accentHex }}
-                    >
-                      {res.tagline}
-                    </div>
                     <h3 className="text-[19px] font-semibold text-white group-hover:text-[#A48AFB] transition-colors">
                       {res.title}
                     </h3>

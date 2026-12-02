@@ -7,7 +7,7 @@ const AVR_WORK = {
   title: 'AVR Cinemax',
   description:
     'Stream the latest Kannada blockbusters, South Indian cinema, original web series, documentaries, and live sports in HD on AVR Cinemax OTT. Available on Android, iOS, Web & Smart TV.',
-  mobileImage: '/ottfast-images/avrcinemax-mobile.jpg',
+  mobileImage: '/ottfast-images/iPhone 16 Dark.png',
   circleImage: '/ottfast-images/avrcinemax-logo.png',
   href: 'https://avrcinemax.com/home',
 }
@@ -110,18 +110,12 @@ export function AudienceShowcaseSection() {
                   animate={phoneControls}
                   onClick={handlePhoneClick}
                   title="Click to interact"
-                  className="relative z-20 lg:-my-14 w-[215px] xs:w-[240px] sm:w-[265px] lg:w-[285px] rounded-[36px] sm:rounded-[40px] border-[4px] sm:border-[5px] border-[#2b2b33] ring-1 ring-white/15 bg-[#08080b] p-1 shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform cursor-pointer select-none group/phone hover:ring-white/30 transition-shadow"
+                  className="relative z-20 lg:-my-14 w-[215px] xs:w-[240px] sm:w-[265px] lg:w-[285px] rounded-[36px] sm:rounded-[40px] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform cursor-pointer select-none"
                 >
-                  {/* Left Side Volume Buttons */}
-                  <div className="hidden sm:block absolute -left-[7px] top-24 h-8 w-[3px] rounded-l-sm bg-[#34343e]" />
-                  <div className="hidden sm:block absolute -left-[7px] top-36 h-11 w-[3px] rounded-l-sm bg-[#34343e]" />
-                  {/* Right Side Power Button */}
-                  <div className="hidden sm:block absolute -right-[7px] top-28 h-14 w-[3px] rounded-r-sm bg-[#34343e]" />
-
-                  {/* Full-Bleed Edge-to-Edge Phone Screen with Water-Drop Ripple Filter */}
+                  {/* Full-Bleed Phone Image with Water-Drop Ripple Filter */}
                   <div
                     style={{ perspective: '900px' }}
-                    className="relative aspect-[9/19.5] w-full rounded-[33px] overflow-hidden bg-black"
+                    className="relative aspect-[9/19.5] w-full overflow-hidden bg-transparent"
                   >
                     {/* Hidden SVG Liquid Ripple Displacement Filter */}
                     <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
@@ -146,11 +140,6 @@ export function AudienceShowcaseSection() {
                       </defs>
                     </svg>
 
-                    {/* Overlaid Top Dynamic Island with Camera Lens */}
-                    <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 h-4 w-20 rounded-full bg-black border border-white/10 flex items-center justify-end pr-2 pointer-events-none">
-                      <span className="size-1.5 rounded-full bg-[#1e1b4b] ring-1 ring-indigo-400/30" />
-                    </div>
-
                     <div
                       className="absolute inset-0"
                       style={{ filter: 'url(#phone-water-ripple)' }}
@@ -158,7 +147,7 @@ export function AudienceShowcaseSection() {
                       <img
                         src={AVR_WORK.mobileImage}
                         alt={AVR_WORK.title}
-                        className="absolute inset-0 w-full h-full object-cover object-center will-change-transform rounded-[33px]"
+                        className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
                       />
                     </div>
 
@@ -177,9 +166,6 @@ export function AudienceShowcaseSection() {
 
                     {/* Subtle Glass Screen Highlight */}
                     <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.07] pointer-events-none z-10" />
-
-                    {/* Overlaid Bottom Home Indicator Bar */}
-                    <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 h-1 w-24 rounded-full bg-white/30 pointer-events-none" />
                   </div>
                 </motion.div>
               </div>
