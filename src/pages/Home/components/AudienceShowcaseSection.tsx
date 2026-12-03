@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useAnimationControls, useInView } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useAnimationControls, useInView } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 
 const AVR_WORK = {
@@ -13,61 +13,18 @@ const AVR_WORK = {
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const
-const OSCAR_EASE = [0.76, 0, 0.24, 1] as const
 
 export function AudienceShowcaseSection() {
   const cardRef = useRef<HTMLDivElement>(null)
-  const dispMapRef = useRef<SVGFEDisplacementMapElement>(null)
-  const rafIdRef = useRef<number | null>(null)
   const phoneControls = useAnimationControls()
   const isInView = useInView(cardRef, { once: true, amount: 0.25 })
-  const [rippleKey, setRippleKey] = useState(0)
-
-  // Drive SVG liquid water-ripple displacement wave + subtle phone frame zoom pulse
-  const runWaterWave = useCallback(() => {
-    phoneControls.start({
-      scale: [1, 1.045, 1],
-      transition: { duration: 0.42, times: [0, 0.35, 1], ease: [0.22, 1, 0.36, 1] },
-    })
-
-    const dispMap = dispMapRef.current
-    const start = performance.now()
-    const duration = 950
-
-    if (rafIdRef.current) window.cancelAnimationFrame(rafIdRef.current)
-
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration)
-      // Smooth bell-shaped ripple wave: swells fast on drop impact, then settles cleanly to 0
-      const wave = Math.sin(t * Math.PI) * (1 - t * 0.35)
-      if (dispMap) {
-        dispMap.setAttribute('scale', (wave * 44).toFixed(2))
-      }
-      if (t < 1) {
-        rafIdRef.current = window.requestAnimationFrame(tick)
-      } else if (dispMap) {
-        dispMap.setAttribute('scale', '0')
-        rafIdRef.current = null
-      }
-    }
-
-    rafIdRef.current = window.requestAnimationFrame(tick)
-  }, [phoneControls])
 
   const handlePhoneClick = () => {
-    setRippleKey((prev) => prev + 1)
-    runWaterWave()
+    phoneControls.start({
+      scale: [1, 1.06, 1],
+      transition: { duration: 0.45, times: [0, 0.4, 1], ease: EASE },
+    })
   }
-
-  // Trigger ripple once on initial scroll into view
-  useEffect(() => {
-    if (isInView) {
-      runWaterWave()
-    }
-    return () => {
-      if (rafIdRef.current) window.cancelAnimationFrame(rafIdRef.current)
-    }
-  }, [isInView, runWaterWave])
 
   return (
     <section className="relative z-10 w-full bg-black pt-8 pb-16 lg:pt-16 lg:pb-24 px-4 sm:px-6 lg:px-8">
@@ -94,7 +51,7 @@ export function AudienceShowcaseSection() {
                   initial={{ opacity: 0, scale: 0.92, filter: 'blur(10px)' }}
                   animate={isInView ? { opacity: 1, scale: 1, filter: 'blur(0px)' } : {}}
                   transition={{ duration: 0.95, ease: EASE }}
-                  className="size-36 sm:size-44 rounded-full bg-black border border-white/15 p-0 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_28px_rgba(245,158,11,0.14)] will-change-transform"
+                  className="size-44 sm:size-52 lg:size-56 rounded-full bg-black p-0 flex items-center justify-center shrink-0 overflow-hidden will-change-transform"
                 >
                   <img
                     src={AVR_WORK.circleImage}
@@ -104,65 +61,21 @@ export function AudienceShowcaseSection() {
                 </motion.div>
               </div>
 
-              {/* Center: Interactive Phone Frame (with Hand Cursor on Hover & Water Ripple Animation on Click) */}
+              {/* Center: Interactive Phone Frame (Zoom in-out on Click) */}
               <div className="lg:col-span-4 flex items-center justify-center">
                 <motion.div
                   animate={phoneControls}
                   onClick={handlePhoneClick}
-                  title="Click to interact"
+                  title="Click to zoom"
                   className="relative z-20 lg:-my-14 w-[215px] xs:w-[240px] sm:w-[265px] lg:w-[285px] rounded-[36px] sm:rounded-[40px] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform cursor-pointer select-none"
                 >
-                  {/* Full-Bleed Phone Image with Water-Drop Ripple Filter */}
-                  <div
-                    style={{ perspective: '900px' }}
-                    className="relative aspect-[9/19.5] w-full overflow-hidden bg-transparent"
-                  >
-                    {/* Hidden SVG Liquid Ripple Displacement Filter */}
-                    <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-                      <defs>
-                        <filter id="phone-water-ripple" x="-15%" y="-15%" width="130%" height="130%">
-                          <feTurbulence
-                            type="fractalNoise"
-                            baseFrequency="0.018 0.025"
-                            numOctaves="2"
-                            seed="3"
-                            result="noise"
-                          />
-                          <feDisplacementMap
-                            ref={dispMapRef}
-                            in="SourceGraphic"
-                            in2="noise"
-                            scale="0"
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                          />
-                        </filter>
-                      </defs>
-                    </svg>
-
-                    <div
-                      className="absolute inset-0"
-                      style={{ filter: 'url(#phone-water-ripple)' }}
-                    >
-                      <img
-                        src={AVR_WORK.mobileImage}
-                        alt={AVR_WORK.title}
-                        className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
-                      />
-                    </div>
-
-                    {/* Expanding Water-Drop Ripple Ring Overlay (triggers on each click) */}
-                    <AnimatePresence mode="popLayout">
-                      {rippleKey > 0 && (
-                        <motion.div
-                          key={`ripple-${rippleKey}`}
-                          initial={{ scale: 0.05, opacity: 0.75 }}
-                          animate={{ scale: 3.4, opacity: 0 }}
-                          transition={{ duration: 0.95, ease: OSCAR_EASE }}
-                          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-36 rounded-full border-2 border-white/45 shadow-[0_0_24px_rgba(164,138,251,0.55)] pointer-events-none z-10"
-                        />
-                      )}
-                    </AnimatePresence>
+                  {/* Full-Bleed Phone Image */}
+                  <div className="relative aspect-[9/19.5] w-full overflow-hidden bg-transparent">
+                    <img
+                      src={AVR_WORK.mobileImage}
+                      alt={AVR_WORK.title}
+                      className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
+                    />
 
                     {/* Subtle Glass Screen Highlight */}
                     <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.07] pointer-events-none z-10" />

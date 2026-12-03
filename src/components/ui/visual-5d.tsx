@@ -9,6 +9,7 @@ interface Visual5DProps {
   secondarySrc?: string
   className?: string
   maxHeightClass?: string
+  imgClassName?: string
   blendScreen?: boolean
   spaceFloat?: boolean
   isStatic?: boolean
@@ -25,6 +26,7 @@ export function Visual5D({
   secondarySrc,
   className = '',
   maxHeightClass = 'max-h-[420px]',
+  imgClassName = '',
   blendScreen = false,
   spaceFloat = false,
   isStatic = false,
@@ -56,7 +58,7 @@ export function Visual5D({
             src={src}
             alt={alt}
             style={{ filter: `drop-shadow(0 22px 45px ${glowColor})` }}
-            className={`w-full ${maxHeightClass} h-auto object-contain mx-auto ${
+            className={`w-full ${maxHeightClass} ${imgClassName || 'h-auto object-contain'} mx-auto ${
               blendScreen ? 'mix-blend-screen' : ''
             }`}
           />
@@ -131,7 +133,7 @@ export function Visual5D({
             transform: 'translateZ(35px)',
             filter: `drop-shadow(0 22px 45px ${glowColor})`,
           }}
-          className={`w-full ${maxHeightClass} h-auto object-contain mx-auto ${
+          className={`w-full ${maxHeightClass} ${imgClassName || 'h-auto object-contain'} mx-auto ${
             blendScreen ? 'mix-blend-screen' : ''
           }`}
         />

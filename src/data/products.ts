@@ -21,7 +21,7 @@ export interface ProductItemData {
   heroImage: string
   heroBgImage?: string
   hideHeroVisual?: boolean
-  secondaryImage: string
+  secondaryImage?: string
   homepageSectionHref: string
   homepageSectionLabel: string
   highlights: ProductCapability[]
@@ -240,7 +240,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
       'Automatically convert source videos into multiple resolutions and bitrates for instant, high-quality playback on any screen or bandwidth condition.',
     heroImage: '/ottfast-images/video-editing-musthaves-04%201.avif',
     heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
-    secondaryImage: '/ottfast-images/Group-26.png',
+    secondaryImage: '/ottfast-images/broadcast-control-studio.jpg',
     homepageSectionHref: '/#features',
     homepageSectionLabel: 'Explore Video Tools',
     highlights: [
@@ -285,7 +285,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroImage: '/ottfast-images/live-broadcast-bg.jpg',
     heroBgImage: '/ottfast-images/live-broadcast-bg.jpg',
     hideHeroVisual: true,
-    secondaryImage: '/ottfast-images/live-broadcast-bg.jpg',
+    secondaryImage: '/ottfast-images/live-camera-operator.jpg',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'View Live Solutions',
     highlights: [
@@ -330,7 +330,6 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Reach viewers everywhere with native iOS and Android apps alongside a responsive web streaming portal—complete with offline downloads, push notifications, and in-app billing.',
     heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
-    secondaryImage: '/ottfast-images/Group-28.png',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'Explore App Solutions',
     highlights: [
@@ -372,7 +371,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Turnkey Video LMS & E-Learning Platform',
     heroSummary:
       'Deliver interactive education, live lectures, secure course streaming, student assessments, and automated certificate generation on a fully customized white-label e-learning platform.',
-    heroImage: '/ottfast-images/Group-26.png',
+    heroImage: '/ottfast-images/broadcast-control-studio.jpg',
     heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-27.png',
     homepageSectionHref: '/#solutions',
@@ -729,7 +728,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Next-Gen IPTV Distribution for MSOs & Broadband ISPs',
     heroSummary:
       'Modernize outmoded video distribution with turnkey multi-screen streaming for mobile, tablets, and Smart TVs. Deliver interactive services like Live TV, VOD, catch-up, and cloud DVR to subscribers on and off your network.',
-    heroImage: '/ottfast-images/Group-26.png',
+    heroImage: '/ottfast-images/broadcast-control-studio.jpg',
     heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-27.png',
     homepageSectionHref: '/#industries',
@@ -905,7 +904,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Enterprise-Grade DRM & Stream Protection',
     heroSummary:
       'Protect your premium movies, courses, and live broadcasts from piracy and unauthorized sharing with studio-grade DRM, token authentication, geo-blocking, and watermarking.',
-    heroImage: '/ottfast-images/Group-26.png',
+    heroImage: '/ottfast-images/broadcast-control-studio.jpg',
     heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
     secondaryImage: '/ottfast-images/Group-27.png',
     homepageSectionHref: '/#features',

@@ -265,18 +265,26 @@ export default function ProductsPage() {
                       {PRODUCTS_DATA.filter((p) => p.category === cat.key).map((product) => {
                         const cardTheme =
                           PRODUCT_THEMES[product.slug] ?? PRODUCT_THEMES['ott-platform']
+                        const isPhoto =
+                          /\.(jpe?g|avif|webp)$/i.test(product.heroImage) ||
+                          product.heroImage.includes('Apa-itu-Server')
                         return (
                           <Link
                             key={product.slug}
                             to={`/products/${product.slug}`}
-                            className="group rounded-2xl bg-[#111111]/45 border border-white/[0.05] p-6 flex flex-col justify-between gap-5 transition-colors"
+                            className="group rounded-2xl bg-[#111111]/45 border border-white/[0.05] pt-4 px-5 pb-5 flex flex-col justify-between gap-4 transition-colors"
                           >
-                            <div className="space-y-4">
+                            <div className="space-y-3">
                               <Visual5D
                                 src={product.heroImage}
                                 alt={product.title}
                                 glowColor={cardTheme.glowRgba}
-                                maxHeightClass="max-h-[150px]"
+                                maxHeightClass="h-[165px]"
+                                imgClassName={
+                                  isPhoto
+                                    ? 'h-[165px] object-cover rounded-xl'
+                                    : 'h-[165px] object-contain'
+                                }
                               />
                               <h4 className="text-[19px] font-semibold text-white group-hover:text-[#A48AFB] transition-colors">
                                 {product.title}
@@ -300,18 +308,26 @@ export default function ProductsPage() {
                 {relatedProducts.map((product) => {
                   const cardTheme =
                     PRODUCT_THEMES[product.slug] ?? PRODUCT_THEMES['ott-platform']
+                  const isPhoto =
+                    /\.(jpe?g|avif|webp)$/i.test(product.heroImage) ||
+                    product.heroImage.includes('Apa-itu-Server')
                   return (
                     <Link
                       key={product.slug}
                       to={`/products/${product.slug}`}
-                      className="group rounded-2xl bg-[#111111]/45 border border-white/[0.05] p-6 flex flex-col justify-between gap-4 transition-colors"
+                      className="group rounded-2xl bg-[#111111]/45 border border-white/[0.05] pt-4 px-5 pb-5 flex flex-col justify-between gap-3 transition-colors"
                     >
-                      <div className="space-y-3">
+                      <div className="space-y-2.5">
                         <Visual5D
                           src={product.heroImage}
                           alt={product.title}
                           glowColor={cardTheme.glowRgba}
-                          maxHeightClass="max-h-[120px]"
+                          maxHeightClass="h-[150px]"
+                          imgClassName={
+                            isPhoto
+                              ? 'h-[150px] object-cover rounded-xl'
+                              : 'h-[150px] object-contain'
+                          }
                         />
                         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
                           {product.categoryLabel}

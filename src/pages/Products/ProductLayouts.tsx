@@ -189,10 +189,10 @@ function OttPillarsSection({ product }: { product: ProductItemData }) {
 
   return (
       <section className="w-full py-16 px-4 sm:px-8 border-t border-white/10">
-        <div className="max-w-[1405px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-[1405px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-center">
           <div className="lg:col-span-5">
             <Visual5D
-              src={product.secondaryImage}
+              src={product.secondaryImage ?? product.heroImage}
               alt="OTT Platform Architecture"
               glowColor="rgba(164, 138, 251, 0.4)"
             />
@@ -272,7 +272,7 @@ function WorkflowPipelineSection({ product }: { product: ProductItemData }) {
           </div>
           <div className="lg:col-span-6">
             <Visual5D
-              src={product.secondaryImage}
+              src={product.secondaryImage ?? product.heroImage}
               alt="Cloud and On-Premise Hosting Infrastructure"
               glowColor="rgba(56, 189, 248, 0.42)"
               maxHeightClass="max-h-[300px]"
@@ -447,7 +447,7 @@ function AbrLadderSection({ product }: { product: ProductItemData }) {
 
         <div className="lg:col-span-6">
           <Visual5D
-            src={product.secondaryImage}
+            src={product.secondaryImage ?? product.heroImage}
             alt="Transcoding Pipeline"
             glowColor="rgba(251, 191, 36, 0.35)"
           />
@@ -476,7 +476,7 @@ function LiveSignalSection({ product }: { product: ProductItemData }) {
       <div className="max-w-[1405px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-5">
           <Visual5D
-            src={product.secondaryImage}
+            src={product.secondaryImage ?? product.heroImage}
             alt="Live Streaming Signal"
             glowColor="rgba(244, 63, 94, 0.38)"
           />
@@ -534,7 +534,7 @@ function MobileSyncSection({ product }: { product: ProductItemData }) {
           </div>
           <div className="lg:col-span-6">
             <Visual5D
-              src={product.secondaryImage}
+              src={product.secondaryImage ?? product.heroImage}
               alt="Mobile App Sync"
               glowColor="rgba(96, 165, 250, 0.38)"
             />
@@ -564,10 +564,10 @@ function SmartTvShowcaseSection({ product }: { product: ProductItemData }) {
   return (
     <>
       <section className="w-full py-16 px-4 sm:px-8 border-t border-white/10">
-        <div className="max-w-[1405px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-[1405px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-center">
           <div className="lg:col-span-5">
             <Visual5D
-              src={product.secondaryImage}
+              src={product.secondaryImage ?? product.heroImage}
               alt="Smart TV App Development"
               glowColor="rgba(249, 115, 22, 0.38)"
             />
@@ -634,7 +634,7 @@ function HbbTvFlowSection({ product }: { product: ProductItemData }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6">
             <Visual5D
-              src={product.secondaryImage}
+              src={product.secondaryImage ?? product.heroImage}
               alt="HbbTV Interactive Overlay"
               glowColor="rgba(192, 132, 252, 0.38)"
             />
@@ -736,7 +736,7 @@ function MonetizationSwitcherSection({ product }: { product: ProductItemData }) 
         </div>
         <div className="lg:col-span-5">
           <Visual5D
-            src={product.secondaryImage}
+            src={product.secondaryImage ?? product.heroImage}
             alt="Monetization Engine"
             glowColor="rgba(74, 222, 128, 0.38)"
           />
@@ -825,7 +825,7 @@ function IptvVerticalsSection({ product }: { product: ProductItemData }) {
         </div>
         <div className="lg:col-span-5">
           <Visual5D
-            src={product.secondaryImage}
+            src={product.secondaryImage ?? product.heroImage}
             alt={current.title}
             glowColor="rgba(59, 130, 246, 0.38)"
           />
@@ -848,7 +848,7 @@ function SecurityLayersSection({ product }: { product: ProductItemData }) {
       <div className="max-w-[1405px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-5">
           <Visual5D
-            src={product.secondaryImage}
+            src={product.secondaryImage ?? product.heroImage}
             alt="DRM Security Shield"
             glowColor="rgba(251, 113, 133, 0.38)"
           />
@@ -916,7 +916,7 @@ function AnalyticsKpiSection({ product }: { product: ProductItemData }) {
           </div>
           <div className="lg:col-span-6">
             <Visual5D
-              src={product.secondaryImage}
+              src={product.secondaryImage ?? product.heroImage}
               alt="AI Analytics Dashboard"
               glowColor="rgba(129, 140, 248, 0.38)"
             />
@@ -939,7 +939,7 @@ function CdnMetricsSection({ product }: { product: ProductItemData }) {
       <div className="max-w-[1405px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6">
           <Visual5D
-            src={product.secondaryImage}
+            src={product.secondaryImage ?? product.heroImage}
             alt="Global Edge CDN"
             glowColor="rgba(6, 182, 212, 0.38)"
           />
