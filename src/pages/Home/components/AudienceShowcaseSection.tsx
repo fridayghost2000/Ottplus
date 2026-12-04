@@ -7,7 +7,7 @@ const AVR_WORK = {
   title: 'AVR Cinemax',
   description:
     'Stream the latest Kannada blockbusters, South Indian cinema, original web series, documentaries, and live sports in HD on AVR Cinemax OTT. Available on Android, iOS, Web & Smart TV.',
-  mobileImage: '/ottfast-images/iPhone 16 Dark.png',
+  mobileImage: '/ottfast-images/avr-cinemax-screen.jpg',
   circleImage: '/ottfast-images/avrcinemax-logo.png',
   href: 'https://avrcinemax.com/home',
 }
@@ -67,18 +67,42 @@ export function AudienceShowcaseSection() {
                   animate={phoneControls}
                   onClick={handlePhoneClick}
                   title="Click to zoom"
-                  className="relative z-20 lg:-my-14 w-[215px] xs:w-[240px] sm:w-[265px] lg:w-[285px] rounded-[36px] sm:rounded-[40px] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform cursor-pointer select-none"
+                  className="relative z-20 lg:-my-14 w-[225px] xs:w-[250px] sm:w-[275px] lg:w-[295px] rounded-[42px] sm:rounded-[46px] p-[8px] sm:p-[10px] bg-gradient-to-b from-[#2c2c30] via-[#18181b] to-[#232327] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.95)] will-change-transform cursor-pointer select-none"
                 >
-                  {/* Full-Bleed Phone Image */}
-                  <div className="relative aspect-[9/19.5] w-full overflow-hidden bg-transparent">
-                    <img
-                      src={AVR_WORK.mobileImage}
-                      alt={AVR_WORK.title}
-                      className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
-                    />
+                  {/* Inner Phone Screen */}
+                  <div className="relative aspect-[9/19.2] w-full rounded-[34px] sm:rounded-[36px] overflow-hidden bg-black flex flex-col ring-1 ring-black">
+                    {/* Top iOS Status Bar + Dynamic Island */}
+                    <div className="relative z-20 flex items-center justify-between px-5 pt-2.5 pb-1.5 bg-black shrink-0">
+                      <span className="text-[10px] font-semibold tracking-tight text-white">
+                        9:41
+                      </span>
+                      <div className="w-[68px] h-[18px] rounded-full bg-[#09090b] border border-white/[0.08] flex items-center justify-end pr-2">
+                        <div className="size-2 rounded-full bg-[#171722] ring-1 ring-white/10" />
+                      </div>
+                      <div className="flex items-center gap-1 text-white">
+                        <svg className="w-3 h-2.5 fill-current" viewBox="0 0 16 12" aria-hidden="true">
+                          <rect x="0" y="7" width="2.5" height="5" rx="0.6" />
+                          <rect x="4" y="5" width="2.5" height="7" rx="0.6" />
+                          <rect x="8" y="3" width="2.5" height="9" rx="0.6" />
+                          <rect x="12" y="0" width="2.5" height="12" rx="0.6" />
+                        </svg>
+                        <div className="w-4 h-2 rounded-[2.5px] border border-white/70 p-[1px] flex items-center">
+                          <div className="w-full h-full bg-white rounded-[1px]" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* App Screen Screenshot */}
+                    <div className="relative flex-1 w-full overflow-hidden bg-black">
+                      <img
+                        src={AVR_WORK.mobileImage}
+                        alt={AVR_WORK.title}
+                        className="w-full h-full object-cover object-top will-change-transform"
+                      />
+                    </div>
 
                     {/* Subtle Glass Screen Highlight */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.07] pointer-events-none z-10" />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.06] pointer-events-none z-20" />
                   </div>
                 </motion.div>
               </div>
