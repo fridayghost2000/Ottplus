@@ -329,7 +329,8 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroHeadline: 'Custom Web, iOS & Android OTT Applications',
     heroSummary:
       'Reach viewers everywhere with native iOS and Android apps alongside a responsive web streaming portal—complete with offline downloads, push notifications, and in-app billing.',
-    heroImage: '/ottfast-images/4XwV_9CV6Mmnc7R5_img_monetizing_your_media_4%201.avif',
+    heroImage: '/ottfast-images/web-mobile-apps-hero.png',
+    secondaryImage: '/ottfast-images/in-app-billing-mobile.jpg',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'Explore App Solutions',
     highlights: [
@@ -417,7 +418,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
       'Power your professional services with automated calendar booking, integrated video consultations, real-time client notifications, and secure multi-currency payment processing.',
     heroImage: '/ottfast-images/Group-341.png',
     heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
-    secondaryImage: '/ottfast-images/Group-29.png',
+    secondaryImage: '/ottfast-images/smart-tv-apps-showcase.png',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'See Booking System',
     highlights: [
@@ -504,7 +505,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Put your streaming brand directly in the living room. Launch dedicated apps for Android TV, Apple TV, Amazon Fire TV, Roku, Samsung Tizen, and LG webOS.',
     heroImage: '/ottfast-images/Group-341.png',
-    secondaryImage: '/ottfast-images/Group-29.png',
+    secondaryImage: '/ottfast-images/smart-tv-apps-showcase.png',
     homepageSectionHref: '/#solutions',
     homepageSectionLabel: 'See TV App Ecosystem',
     highlights: [
@@ -547,7 +548,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
     heroSummary:
       'Bridge traditional broadcast television with broadband OTT interactivity. Deliver catch-up TV, red-button apps, EPG overlays, and targeted ads directly on connected TVs.',
     heroImage: '/ottfast-images/Group-342.png',
-    secondaryImage: '/ottfast-images/Group-24.png',
+    secondaryImage: '/ottfast-images/hbbtv-remote-wall.jpg',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'Explore Broadcast Solutions',
     highlights: [
@@ -591,7 +592,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
       'Turn your content into predictable recurring revenue. Support subscriptions, pay-per-view rentals, ad-supported tiers, coupons, and global payment gateways out of the box.',
     heroImage: '/ottfast-images/video-editing-musthaves-04%201.avif',
     heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
-    secondaryImage: '/ottfast-images/Group-25.png',
+    secondaryImage: '/ottfast-images/monetization-plans-dashboard.png',
     homepageSectionHref: '/#platform',
     homepageSectionLabel: 'See Monetization Engine',
     highlights: [
@@ -818,7 +819,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
       'Expand beyond satellite footprints to capture new audiences worldwide. Transform legacy DTH, DVB-S/S2, and SDI feeds into broadcast-grade IP streams with cloud DVR, catch-up TV, and dynamic server-side ad insertion.',
     heroImage: '/ottfast-images/Group-341.png',
     heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
-    secondaryImage: '/ottfast-images/Group-29.png',
+    secondaryImage: '/ottfast-images/smart-tv-apps-showcase.png',
     homepageSectionHref: '/#industries',
     homepageSectionLabel: 'See Broadcast Migration',
     highlights: [
@@ -950,7 +951,7 @@ export const PRODUCTS_DATA: ProductItemData[] = [
       'Increase watch time and retention with AI-driven content recommendations, while tracking subscriber growth, engagement heatmaps, and real-time ROI from one analytics suite.',
     heroImage: '/ottfast-images/Group-28.png',
     heroBgImage: '/ottfast-images/Apa-itu-Server-Pengertian-Fungsi-Cara-Kerja-dan-Jenisnya%201.png',
-    secondaryImage: '/ottfast-images/Group-29.png',
+    secondaryImage: '/ottfast-images/smart-tv-apps-showcase.png',
     homepageSectionHref: '/#platform',
     homepageSectionLabel: 'Explore Analytics Suite',
     highlights: [

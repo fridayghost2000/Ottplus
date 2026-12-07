@@ -141,7 +141,11 @@ export default function ProductsPage() {
                     ) : (
                       <Visual5D
                         src={activeProduct.heroImage}
-                        secondarySrc={activeProduct.secondaryImage}
+                        secondarySrc={
+                          activeProduct.slug === 'web-mobile-apps'
+                            ? undefined
+                            : activeProduct.secondaryImage
+                        }
                         alt={activeProduct.title}
                         glowColor={theme.glowRgba}
                         maxHeightClass="max-h-[430px]"
@@ -322,12 +326,13 @@ export default function ProductsPage() {
                           src={product.heroImage}
                           alt={product.title}
                           glowColor={cardTheme.glowRgba}
-                          maxHeightClass="h-[150px]"
+                          maxHeightClass="h-[168px]"
                           imgClassName={
                             isPhoto
-                              ? 'h-[150px] object-cover rounded-xl'
-                              : 'h-[150px] object-contain'
+                              ? 'h-[168px] object-cover rounded-xl'
+                              : 'h-[168px] object-contain'
                           }
+                          isStatic
                         />
                         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
                           {product.categoryLabel}
