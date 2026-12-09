@@ -5,7 +5,9 @@ import { Solutions } from './components/Solutions'
 import { BusinessSectors } from './components/BusinessSectors'
 import { FeaturesRow } from './components/FeaturesRow'
 import { SecuritySection } from './components/SecuritySection'
+import { HowItWorksSection } from './components/HowItWorksSection'
 import { AudienceShowcaseSection } from './components/AudienceShowcaseSection'
+import { WhatYouGetSection } from './components/WhatYouGetSection'
 import { ScrollRevealSection } from './components/ScrollRevealSection'
 import { CTASection } from './components/CTASection'
 
@@ -25,22 +27,28 @@ export default function HomePage() {
         {/* 4. Solutions: "Our solutions" Slider */}
         <Solutions />
 
-        {/* 5. Streaming Solutions for Every Business Sector */}
-        <BusinessSectors />
+        {/* 5. Audience Showcase Carousel (How We Solve Problems) */}
+        <AudienceShowcaseSection />
 
         {/* 6. 4-Column Feature Row */}
         <FeaturesRow />
 
-        {/* 6. Security: "Stream confidently with enterprise-grade protection." */}
-        <SecuritySection />
+        {/* 7. How It Works (above How We Solve Problems) */}
+        <HowItWorksSection />
 
-        {/* 7. Audience Showcase Carousel (PremierCS-style) */}
-        <AudienceShowcaseSection />
+        {/* 8. Streaming Solutions for Every Business Sector */}
+        <BusinessSectors />        
 
-        {/* 8. Scroll-Driven 3D Broadcast Media Reveal */}
+        {/* 9. What You Get (below How We Solve Problems) */}
+        <WhatYouGetSection />
+
+        {/* 10 . Scroll-Driven 3D Broadcast Media Reveal */}
         <ScrollRevealSection />
 
-        {/* 8. Engagement CTA: "Ready, set, engage" */}
+        {/* 11. Security: "Stream confidently with enterprise-grade protection." */}
+        <SecuritySection />
+
+        {/* 12. Engagement CTA: "Ready, set, engage" */}
         <CTASection />
       </div>
     </div>

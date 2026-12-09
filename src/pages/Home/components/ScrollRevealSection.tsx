@@ -84,7 +84,7 @@ export function ScrollRevealSection() {
   })
 
   // Balanced scroll-driven zoom: starts right below the Audience card under "Filmmakers & Creators"
-  const visualScale = useTransform(smoothProgress, [0, 0.62, 1], [0.3, 1.08, 1.14])
+  const visualScale = useTransform(smoothProgress, [0, 0.62, 1], [0.2, 1.08, 1.14])
   const visualRotate = useTransform(smoothProgress, [0, 0.62, 1], [-10, 0, 4])
   const visualRotateX = useTransform(smoothProgress, [0, 0.62, 1], [12, 0, -5])
   const visualRotateY = useTransform(smoothProgress, [0, 0.62, 1], [-14, 3, 8])
@@ -99,7 +99,7 @@ export function ScrollRevealSection() {
   const headlineScale = useTransform(smoothProgress, [0.36, 0.62], [0.96, 1])
 
   return (
-    <section className="relative w-full bg-black">
+    <section className="relative z-0 w-full bg-black -mt-10 sm:-mt-16 lg:-mt-32">
       {/* Stage 1: Sticky Pinned Scroll-Driven 3D Zoom (matching PremierCS) */}
       {prefersReducedMotion ? (
         <div className="relative w-full py-20 lg:py-28 px-4 sm:px-8 flex flex-col items-center justify-center overflow-hidden bg-[#21084a]">
@@ -119,6 +119,8 @@ export function ScrollRevealSection() {
             style={{ perspective: '1200px' }}
             className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center px-4 sm:px-8 bg-black"
           >
+
+          
             {/* Deep Violet-Purple Radial Backdrop blooming during zoom */}
             <motion.div
               aria-hidden="true"

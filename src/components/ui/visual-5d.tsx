@@ -250,14 +250,16 @@ export function HlsPlayer5D() {
 interface DeviceLogos5DProps {
   title?: string
   filterNames?: string[]
+  className?: string
 }
 
 /**
- * Premiercs-inspired continuous horizontal marquee of supported device ecosystems.
+ * Setplex-inspired single-line continuous horizontal marquee of supported device ecosystems.
  */
 export function DeviceLogos5D({
-  title = 'Stream Across Every Screen',
+  title = 'SUPPORTED ALL MAJOR DEVICES & PLATFORM',
   filterNames,
+  className = '',
 }: DeviceLogos5DProps) {
   const items = filterNames
     ? DEVICE_LOGOS.filter((d) => filterNames.includes(d.name))
@@ -267,53 +269,30 @@ export function DeviceLogos5D({
   const marqueeItems = [...baseItems, ...baseItems]
 
   return (
-    <section className="w-full py-16 lg:py-24 px-4 sm:px-8 border-t border-white/10 bg-black overflow-hidden">
-      <div className="max-w-[1405px] mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12 lg:mb-14">
-          <h2
-            className="text-[28px] sm:text-[36px] lg:text-[40px] text-[#faf9f5] font-normal tracking-[-0.02em]"
-            style={{ fontFamily: "'Adamina', Georgia, serif" }}
-          >
+    <section
+      className={`w-full py-10 sm:py-12 lg:py-14 px-4 sm:px-8 border-t border-white/10 bg-black overflow-hidden ${className}`}
+    >
+      <div className="max-w-[1160px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-12">
+        {/* Left: Single-block Headline */}
+        <div className="shrink-0 md:max-w-[290px] lg:max-w-[330px] md:pl-4 lg:pl-8">
+          <h2 className="text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.4] font-semibold tracking-[0.04em] text-[#faf9f5] uppercase">
             {title}
           </h2>
         </div>
 
-        <div
-          className="relative w-full overflow-hidden"
-          style={{
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
-            maskImage:
-              'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
-          }}
-        >
+        {/* Right: Single-line Continuous Logo Marquee (sharp edge clip, no fade, 4-5 logos visible) */}
+        <div className="relative flex-1 w-full min-w-0 max-w-[740px] overflow-hidden">
           <div className="flex w-max items-center animate-marquee hover:[animation-play-state:paused]">
             {marqueeItems.map((device, idx) => (
               <div
                 key={`${device.name}-${idx}`}
-                className="group flex flex-col items-center justify-center gap-3 px-8 sm:px-12 lg:px-14 py-2 shrink-0 cursor-pointer select-none"
+                className="flex items-center justify-center px-7 sm:px-9 lg:px-11 py-1 shrink-0 select-none"
               >
-                <div className="relative flex items-center justify-center transition-all duration-300 opacity-55 grayscale brightness-125 group-hover:opacity-100 group-hover:grayscale-0 group-hover:brightness-100 group-hover:scale-105">
-                  <div
-                    role="img"
-                    aria-label={device.name}
-                    className="h-9 w-24"
-                    style={{
-                      background: device.gradient,
-                      WebkitMaskImage: `url(${device.src})`,
-                      WebkitMaskRepeat: 'no-repeat',
-                      WebkitMaskPosition: 'center',
-                      WebkitMaskSize: 'contain',
-                      maskImage: `url(${device.src})`,
-                      maskRepeat: 'no-repeat',
-                      maskPosition: 'center',
-                      maskSize: 'contain',
-                    }}
-                  />
-                </div>
-                <span className="text-[12px] font-normal tracking-wide text-white/45 group-hover:text-white/90 text-center leading-tight transition-colors duration-300">
-                  {device.name}
-                </span>
+                <img
+                  src={device.src}
+                  alt={device.name}
+                  className="h-7 sm:h-8 w-auto max-w-[130px] object-contain opacity-90 hover:opacity-100 transition-opacity duration-200"
+                />
               </div>
             ))}
           </div>

@@ -31,67 +31,28 @@ export interface ProductItemData {
 
 export const DEVICE_LOGOS = [
   {
-    name: 'Web',
-    src: '/ottfast-images/web.webp',
-    gradient: 'linear-gradient(135deg, #38BDF8 0%, #818CF8 100%)',
-    glow: 'rgba(56, 189, 248, 0.45)',
-    border: 'rgba(56, 189, 248, 0.35)',
-  },
-  {
-    name: 'iOS',
-    src: '/ottfast-images/iOS.webp',
-    gradient: 'linear-gradient(135deg, #E2E8F0 0%, #60A5FA 100%)',
-    glow: 'rgba(96, 165, 250, 0.45)',
-    border: 'rgba(96, 165, 250, 0.35)',
+    name: 'Apple',
+    src: '/ottfast-images/device-apple.png',
   },
   {
     name: 'Android',
-    src: '/ottfast-images/android.webp',
-    gradient: 'linear-gradient(135deg, #4ADE80 0%, #10B981 100%)',
-    glow: 'rgba(74, 222, 128, 0.45)',
-    border: 'rgba(74, 222, 128, 0.35)',
-  },
-  {
-    name: 'Android TV',
-    src: '/ottfast-images/androidtv.webp',
-    gradient: 'linear-gradient(135deg, #2DD4BF 0%, #3DDC84 100%)',
-    glow: 'rgba(45, 212, 191, 0.45)',
-    border: 'rgba(45, 212, 191, 0.35)',
-  },
-  {
-    name: 'Apple TV',
-    src: '/ottfast-images/appletv.webp',
-    gradient: 'linear-gradient(135deg, #F8FAFC 0%, #A48AFB 100%)',
-    glow: 'rgba(164, 138, 251, 0.45)',
-    border: 'rgba(164, 138, 251, 0.35)',
+    src: '/ottfast-images/device-android.png',
   },
   {
     name: 'Fire TV',
-    src: '/ottfast-images/firetv.webp',
-    gradient: 'linear-gradient(135deg, #FBBF24 0%, #F97316 100%)',
-    glow: 'rgba(249, 115, 22, 0.48)',
-    border: 'rgba(249, 115, 22, 0.38)',
+    src: '/ottfast-images/device-firetv.png',
+  },
+  {
+    name: 'Samsung',
+    src: '/ottfast-images/device-samsung.png',
   },
   {
     name: 'Roku',
-    src: '/ottfast-images/roku.webp',
-    gradient: 'linear-gradient(135deg, #C084FC 0%, #7C3AED 100%)',
-    glow: 'rgba(168, 85, 247, 0.5)',
-    border: 'rgba(168, 85, 247, 0.38)',
-  },
-  {
-    name: 'Samsung Tizen',
-    src: '/ottfast-images/tizen.webp',
-    gradient: 'linear-gradient(135deg, #60A5FA 0%, #2563EB 100%)',
-    glow: 'rgba(59, 130, 246, 0.48)',
-    border: 'rgba(59, 130, 246, 0.38)',
+    src: '/ottfast-images/device-roku.png',
   },
   {
     name: 'LG webOS',
-    src: '/ottfast-images/Lg_webOS.webp',
-    gradient: 'linear-gradient(135deg, #F472B6 0%, #E11D48 100%)',
-    glow: 'rgba(244, 63, 94, 0.48)',
-    border: 'rgba(244, 63, 94, 0.38)',
+    src: '/ottfast-images/device-lg-webos.png',
   },
 ] as const
 

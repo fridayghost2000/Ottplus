@@ -1,7 +1,35 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useInView } from 'framer-motion'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 import lottie, { type AnimationItem } from 'lottie-web'
+
+type PlatformTabKey = 'phone-tablet' | 'web' | 'connected-tv'
+
+const PLATFORM_TABS: {
+  key: PlatformTabKey
+  label: string
+  image: string
+  imageAlt: string
+}[] = [
+  {
+    key: 'phone-tablet',
+    label: 'Phone & tablet',
+    image: '/ottfast-images/work-phone-tablet.png',
+    imageAlt: 'OTT Apps on Phone & Tablet',
+  },
+  {
+    key: 'web',
+    label: 'Web',
+    image: '/ottfast-images/work-web.png',
+    imageAlt: 'OTT Web Streaming Portal',
+  },
+  {
+    key: 'connected-tv',
+    label: 'Connected TV',
+    image: '/ottfast-images/TVwork.png',
+    imageAlt: 'OTT Apps on Connected TV',
+  },
+]
 
 // Reusable Lottie Component for Brightcove's animated cards
 interface LottieCardProps {
@@ -132,6 +160,9 @@ export function PlatformSection() {
   const card2Ref = useRef<HTMLDivElement>(null)
   const card3Ref = useRef<HTMLDivElement>(null)
   const card4Ref = useRef<HTMLDivElement>(null)
+  const [activePlatformTab, setActivePlatformTab] = useState<PlatformTabKey>('phone-tablet')
+  const currentPlatformTab =
+    PLATFORM_TABS.find((t) => t.key === activePlatformTab) ?? PLATFORM_TABS[0]
 
   const isCard1InView = useInView(card1Ref, { amount: 0.5, margin: '0px 0px -22% 0px' })
   const isCard2InView = useInView(card2Ref, { amount: 0.5, margin: '0px 0px -22% 0px' })
@@ -246,10 +277,15 @@ export function PlatformSection() {
         {/* Section Heading */}
         <div className="text-center max-w-[1280px] mx-auto mb-12 sm:mb-14 lg:mb-20">
           <h2
-            className="text-[28px] xs:text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.18] lg:leading-[70px] tracking-[-1.1px] text-white font-normal px-2"
+            className="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2 text-[28px] xs:text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.18] lg:leading-[70px] tracking-[-1.1px] text-white font-normal px-2"
             style={{ fontFamily: "'Adamina', Georgia, serif" }}
           >
-            End-to-end video delivery &amp; monetization platform
+            <span>Your Streaming Platform Powered by</span>
+            <img
+              src="/ottfast-images/ottfast-wordmark.png"
+              alt="OTT Fast"
+              className="inline-block h-[1.8em] w-auto object-contain translate-y-[0.06em] select-none"
+            />
           </h2>
         </div>
 
@@ -270,183 +306,115 @@ export function PlatformSection() {
             <div className="flex h-full flex-col justify-between pb-8 sm:pb-10">
               <div>
                 {/* Heading & Subtitle */}
-                <div className="max-w-md p-6 sm:p-8 pb-6 sm:pb-8">
-                  <h3 className="text-[26px] sm:text-[32px] font-bold text-white tracking-tight mb-3">
-                    Host and stream
+                <div className="p-6 sm:p-8 pb-6 sm:pb-8 pr-16">
+                  <h3 className="text-[24px] sm:text-[30px] xl:text-[32px] font-bold text-white tracking-tight mb-3 sm:whitespace-nowrap">
+                    Your Choice of Platform
                   </h3>
-                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#9e9e9e]">
-                    Broadcast flawless live and on-demand video experiences to any audience, anywhere.
+                  <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#9e9e9e] max-w-md">
+                    Movies, series and episodes in your own apps, with subscriptions, rentals and pay-per-view.
                   </p>
                 </div>
 
-                {/* Video Container with Smooth Hover Scale & Controls */}
-                <div className="relative px-6 sm:px-8 lg:pr-16 lg:mb-6">
-                  <div className="relative origin-top transition-transform duration-300 ease-out group-hover:scale-[1.04] group-data-[active=true]:scale-[1.04] group-data-[active=true]:duration-700 group-data-[active=true]:delay-150">
-                    <video
-                      src="/videos/15640303_1080_1920_60fps.mp4"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="rounded-[14px] aspect-[4/3] object-cover w-full shadow-2xl border border-white/5"
-                    />
-
-                    {/* Controls Bar Overlay */}
-                    <img
-                      src="/brightcove/controls.747afdb2.svg"
-                      alt="Player controls"
-                      className="absolute bottom-3 left-1/2 h-8 w-auto -translate-x-1/2 drop-shadow-lg pointer-events-none"
-                    />
-                  </div>
-
-                  {/* Publish Pill Button with Hover Translate & Scale */}
-                  <div className="absolute top-4 right-8 lg:right-20 flex items-center px-4 py-1.5 rounded-full bg-white text-black font-semibold text-xs tracking-wide shadow-xl transition-all duration-300 ease-out group-hover:translate-x-3 group-data-[active=true]:translate-x-3 group-hover:scale-105 group-data-[active=true]:scale-105 group-data-[active=true]:duration-700 group-data-[active=true]:delay-150 cursor-pointer">
-                    <span>Publish</span>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 17 17"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="stroke-black ml-1.5"
-                    >
-                      <path
-                        d="M14.75 8.92188L10.75 4.92188M14.75 8.92188L10.75 12.9219M14.75 8.92188H2.25"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                {/* Preview Image Container with Smooth Tab Transition */}
+                <div className="relative px-6 sm:px-8 lg:mb-6">
+                  <div className="relative origin-top transition-transform duration-300 ease-out group-hover:scale-[1.03] group-data-[active=true]:scale-[1.03] group-data-[active=true]:duration-700 group-data-[active=true]:delay-150">
+                    <div className="relative aspect-[4/3] w-full flex items-center justify-center">
+                      <AnimatePresence mode="wait">
+                        <motion.img
+                          key={currentPlatformTab.key}
+                          src={currentPlatformTab.image}
+                          alt={currentPlatformTab.imageAlt}
+                          initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.96, y: -8 }}
+                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                          className="max-h-full w-auto max-w-full object-contain select-none"
+                        />
+                      </AnimatePresence>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Scrubber Timeline Area with Playhead Line & Diamond Indicator */}
-              <div className="relative px-6 sm:px-8 mt-4">
-                {/* Time Markers Row */}
-                <div className="flex items-center gap-0 mb-1 relative">
-                  <span className="text-[10px] text-white/50 font-mono">0:00</span>
-                  <div className="flex-1 flex items-center justify-around px-2">
-                    {[...Array(4)].map((_, i) => (
-                      <span key={i} className="w-0.5 h-0.5 rounded-full bg-white/30" />
-                    ))}
-                  </div>
-                  <span className="text-[10px] text-white/50 font-mono">0:01</span>
-                  <div className="flex-1 flex items-center justify-around px-2">
-                    {[...Array(4)].map((_, i) => (
-                      <span key={i} className="w-0.5 h-0.5 rounded-full bg-white/30" />
-                    ))}
-                  </div>
-                  <span className="text-[10px] text-white/50 font-mono">0:02</span>
-                  <div className="flex-1 flex items-center justify-around px-2">
-                    {[...Array(3)].map((_, i) => (
-                      <span key={i} className="w-0.5 h-0.5 rounded-full bg-white/30" />
-                    ))}
-                  </div>
-
-                  {/* Animated Diamond Marker on the time row */}
-                  <span className="absolute top-1/2 -translate-y-1/2 left-[30%] h-2.5 w-2.5 rotate-45 bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)] transition-all duration-300 ease-out group-hover:translate-x-32 group-data-[active=true]:translate-x-32 group-data-[active=true]:duration-700 group-data-[active=true]:delay-150 z-10" />
-                </div>
-
-                {/* Timeline Filmstrip with Vertical Playhead */}
-                <div className="relative">
-                  <img
-                    src="/ottfast-images/redlinecar.png"
-                    alt="Scrubber timeline"
-                    className="w-full h-auto object-contain transition-all duration-300 ease-out group-hover:translate-x-2 group-data-[active=true]:translate-x-2 group-data-[active=true]:duration-700 group-data-[active=true]:delay-150 rounded-lg opacity-90 group-hover:opacity-100 group-data-[active=true]:opacity-100"
-                  />
-
-                  {/* Prominent Vertical White Playhead Line */}
-                  <div
-                    className="absolute top-0 bottom-0 left-[30%] w-[2px] bg-white shadow-[0_0_6px_rgba(255,255,255,0.8),0_0_12px_rgba(255,255,255,0.4)] transition-all duration-300 ease-out group-hover:translate-x-32 group-data-[active=true]:translate-x-32 group-data-[active=true]:duration-700 group-data-[active=true]:delay-150 z-10 pointer-events-none"
-                  >
-                    {/* Top triangle indicator */}
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-r-[4px] border-t-[5px] border-l-transparent border-r-transparent border-t-white" />
-                  </div>
-                </div>
+              {/* Bottom 3 Platform Selector Buttons */}
+              <div
+                className="relative px-6 sm:px-8 mt-5 flex flex-wrap items-center justify-center gap-2.5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {PLATFORM_TABS.map((tab) => {
+                  const isActive = tab.key === activePlatformTab
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => setActivePlatformTab(tab.key)}
+                      className={`px-4 py-2 rounded-lg text-[13px] font-medium border transition-all duration-200 cursor-pointer ${
+                        isActive
+                          ? 'bg-white/10 border-white/30 text-white shadow-[0_0_18px_rgba(255,255,255,0.08)]'
+                          : 'bg-white/[0.03] border-white/10 text-white/60 hover:text-white hover:border-white/20'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  )
+                })}
               </div>
             </div>
           </div>
 
           {/* ======================================================== */}
-          {/* Card 2: Manage your video library (Top Right Card)       */}
+          {/* Card 2: Live (Top Right Card)                            */}
           {/* ======================================================== */}
           <div
             ref={card2Ref}
             data-active={isCard2Active ? 'true' : undefined}
-            onClick={() => navigate('/products/video-hosting-cms')}
+            onClick={() => navigate('/products/live-conferencing')}
             className="relative bg-[#17171a] rounded-[18px] border border-white/5 flex flex-col justify-end overflow-hidden group transition-all duration-300 hover:border-white/10 data-[active=true]:border-white/10 hover:shadow-2xl data-[active=true]:shadow-2xl hover:shadow-purple-950/20 data-[active=true]:shadow-purple-950/20 cursor-pointer"
           >
             {/* Top-Left Scooped Corner Notch with Arrow */}
-            <CornerNotch position="top-left" href="/products/video-hosting-cms" notchColor="#33306a" />
+            <CornerNotch position="top-left" href="/products/live-conferencing" notchColor="#33306a" />
 
             <div className="w-full flex-1 justify-between gap-4 sm:gap-6 lg:gap-8 flex flex-col sm:flex-row items-start sm:items-end pt-0 sm:pt-16">
               {/* Heading & Subtitle (Aligned to Bottom) */}
               <div className="w-full sm:max-w-[240px] shrink-0 self-start sm:self-end p-6 sm:p-8 lg:pr-0 lg:pb-8 lg:pl-8">
-                <h3 className="text-[22px] sm:text-[26px] xl:text-[28px] font-bold text-white tracking-tight mb-3 whitespace-pre-line">
-                  Manage your{'\n'}video library
+                <h3 className="text-[22px] sm:text-[26px] xl:text-[28px] font-bold text-white tracking-tight mb-3">
+                  Live
                 </h3>
-                <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#9e9e9e] max-w-[220px]">
-                  Upload, publish, track, and organize all your team’s video content in one place.
+                <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#9e9e9e] max-w-[240px]">
+                  Events, matches and shows streamed live, with catch-up and a schedule your viewers can follow.
                 </p>
               </div>
 
-              {/* Animated Interactive Library Widget with Folders & Tilting Video Card */}
-              <div className="relative w-full max-w-[240px] sm:max-w-[250px] mx-auto sm:mx-0 shrink-0 self-center sm:self-end p-6 sm:p-8 lg:pt-0 lg:pr-8 lg:pb-8 lg:pl-0">
-                {/* 1. Folders Header Tab with Tilting on Hover */}
-                <img
-                  src="/brightcove/tab-1.27ebf415.svg"
-                  alt="Folders tab"
-                  className="mb-3 w-full transition-transform duration-300 ease-out group-hover:-translate-y-3 group-data-[active=true]:-translate-y-3 group-hover:-rotate-[2deg] group-data-[active=true]:-rotate-[2deg] group-data-[active=true]:duration-700 group-data-[active=true]:delay-150 drop-shadow-md"
-                />
-
-                {/* 2. Folder Row 1 (Count 16) with Tilting on Hover */}
-                <div className="rounded-[8px] bg-white/10 border border-white/5 relative mb-2 flex items-center justify-between px-3 py-1.5 transition-transform duration-300 ease-out group-hover:-translate-y-3 group-data-[active=true]:-translate-y-3 group-hover:-rotate-[2deg] group-data-[active=true]:-rotate-[2deg] group-data-[active=true]:duration-700 group-data-[active=true]:delay-150">
-                  <div className="flex items-center">
-                    <img
-                      src="/brightcove/tab-3-folder.d5f8ec52.svg"
-                      alt="Folder"
-                      className="w-4 h-4"
-                    />
-                    <span className="bg-white/20 ml-2 h-1 w-16 rounded-full" />
+              {/* Animated Live Broadcast Widget with Pulsing Live Badge & Tilting Video Card */}
+              <div className="relative w-full max-w-[290px] sm:max-w-[315px] lg:max-w-[330px] mx-auto sm:mx-0 shrink-0 self-center sm:self-end p-6 sm:p-8 lg:pt-0 lg:pr-8 lg:pb-8 lg:pl-0">
+                {/* Animated LIVE Badge Above the Video Card */}
+                <div className="mb-3 flex items-center justify-between transition-transform duration-300 ease-out group-hover:-translate-y-2 group-data-[active=true]:-translate-y-2">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-red-500/15 border border-red-500/40 px-3 py-1.5 shadow-[0_0_20px_rgba(239,68,68,0.28)]">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-80" />
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                    </span>
+                    <span className="text-[11px] font-bold tracking-[0.12em] text-red-400 uppercase">
+                      Live
+                    </span>
+                    <span className="flex items-end gap-[2px] h-3 ml-0.5" aria-hidden="true">
+                      <span className="w-[2px] bg-red-400 rounded-full animate-pulse h-2" />
+                      <span className="w-[2px] bg-red-400 rounded-full animate-pulse h-3 [animation-delay:150ms]" />
+                      <span className="w-[2px] bg-red-400 rounded-full animate-pulse h-1.5 [animation-delay:300ms]" />
+                    </span>
                   </div>
-                  <span className="text-white/60 text-[11px] font-bold">16</span>
                 </div>
 
-                {/* 3. Folder Row 2 (Count 60, Active Highlight) */}
-                <div className="relative mb-3 flex items-center justify-between px-3 py-1.5 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-data-[active=true]:-translate-y-1 group-data-[active=true]:duration-700 group-data-[active=true]:delay-150">
-                  <div className="flex items-center">
-                    <img
-                      src="/brightcove/tab-3-folder.d5f8ec52.svg"
-                      alt="Folder"
-                      className="z-10 w-4 h-4 transition-all duration-300 group-hover:scale-110 group-data-[active=true]:scale-110 group-hover:mr-1 group-data-[active=true]:mr-1 group-data-[active=true]:duration-700 group-data-[active=true]:delay-150"
-                    />
-                    <span className="bg-white/40 z-10 ml-2 h-1 w-24 rounded-full" />
-                    <span className="rounded-[8px] absolute inset-0 bg-white/15 border border-white/15 transition-all duration-300 group-hover:scale-y-105 group-data-[active=true]:scale-y-105 group-data-[active=true]:duration-700 group-data-[active=true]:delay-150" />
-                  </div>
-                  <span className="text-white z-10 text-[11px] font-bold">60</span>
-                </div>
-
-                {/* 4. Video Card: Tilts slightly, Elevates, and Yellow Checkmark Appears on Hover without rightward drift */}
+                {/* Video Card: Tilts slightly and Elevates on Hover */}
                 <div className="rounded-[12px] bg-[#222226] border border-white/10 relative p-1.5 transition-all duration-300 ease-out group-hover:-translate-y-3 group-data-[active=true]:-translate-y-3 group-hover:rotate-[2deg] group-data-[active=true]:rotate-[2deg] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.6)] group-data-[active=true]:shadow-[0_16px_36px_rgba(0,0,0,0.6)] group-data-[active=true]:duration-700 group-data-[active=true]:delay-150">
                   <div className="relative overflow-hidden rounded-[8px]">
                     <video
-                      src="/videos/3725914-uhd_4096_2160_24fps.mp4"
+                      src="/videos/smallVideo.mp4"
                       autoPlay
                       muted
                       loop
                       playsInline
                       className="aspect-video h-full w-full object-cover"
-                    />
-                    <p className="text-[11px] text-white rounded-[6px] absolute right-1.5 bottom-1.5 bg-black/70 px-2 py-0.5 font-bold font-mono">
-                      00:10
-                    </p>
-
-                    {/* Yellow Checkbox Badge that Scales In on Hover */}
-                    <img
-                      src="/brightcove/checkbox.d1a98313.svg"
-                      alt="Selected checkbox"
-                      className="absolute top-2 left-2 scale-0 transition-transform duration-300 ease-out group-hover:scale-100 group-data-[active=true]:scale-100 group-data-[active=true]:duration-700 group-data-[active=true]:delay-200 drop-shadow-md z-10"
                     />
                   </div>
 
@@ -488,10 +456,10 @@ export function PlatformSection() {
               {/* Heading & Subtitle */}
               <div className="shrink-0 content-end pt-0 pl-0 sm:pl-6 max-w-xs mb-6 lg:mb-0">
                 <h3 className="text-[24px] sm:text-[28px] lg:text-[32px] font-bold text-white tracking-tight mb-3">
-                  Leverage analytics
+                  24/7 FAST channels
                 </h3>
                 <p className="text-[14px] sm:text-[15px] leading-relaxed text-[#9e9e9e]">
-                  Take advantage of powerful insights to make smart decisions and drive higher engagement.
+                  Schedule linear channels from your library, with an EPG and SCTE-35 markers for your ad partners.
                 </p>
               </div>
 

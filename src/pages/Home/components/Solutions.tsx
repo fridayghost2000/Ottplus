@@ -11,38 +11,38 @@ interface SolutionItem {
 
 const solutionsList: SolutionItem[] = [
   {
-    title: 'Media',
-    subtitle: 'Studio',
+    title: 'White-Label',
+    subtitle: 'OTT Platform',
     description:
-      'Content monetization to fit any brand or company with advertising, subscription, and transactional video on demand offerings.',
-    bgImage: '/ottfast-images/pexels-brunomassao-2873486.jpg',
+      'Launch your own branded streaming platform with custom features, seamless content delivery and a scalable infrastructure.',
+    bgImage: '/ottfast-images/whiteLabelSolution.png',
   },
   {
-    title: 'Communications',
-    subtitle: 'Studio',
+    title: 'Video Hosting',
+    subtitle: 'And CMS',
     description:
-      'Transform your enterprise wide communication by incorporating videos into your strategy.',
-    bgImage: '/ottfast-images/pexels-abdellahbnz-33923596.jpg',
+      'Manage, organise and distribute your video content effortlessly with secure hosting and an intuitive content management system.',
+    bgImage: '/ottfast-images/videoHostingSolution.png',
   },
   {
-    title: 'Marketing',
-    subtitle: 'Studio',
+    title: 'HLS',
+    subtitle: 'Media Player',
     description:
-      'All the tools you need to power your brand through video. Control your viewer experience, edit videos with precision, and maximize reach.',
-    bgImage: '/ottfast-images/pexels-garrison-gao-56316964-31165586.jpg',
+      'Deliver smooth, adaptive video playback across devices with an advanced HLS media player built for seamless streaming.',
+    bgImage: '/ottfast-images/HLSMediaSol.png',
   },
   {
-    title: 'Beacon',
-    subtitle: 'Studio',
+    title: 'Live &',
+    subtitle: 'Conferencing',
     description:
-      'Quickly build and launch compelling app experiences on all major platforms and devices.',
-    bgImage: '/ottfast-images/pexels-nathanjhilton-17500629.jpg',
+      'Power real-time communication with reliable live streaming and video conferencing solutions designed for interactive experiences.',
+    bgImage: '/ottfast-images/live and Confrencing Solution.jpg',
   },
   {
-    title: 'Zencoder',
-    subtitle: 'Studio',
+    title: 'Video',
+    subtitle: 'Transcoding',
     description:
-      'Extremely fast transcoding, industry-leading reliability, unmatched input file compatibility, and output support for all connected devices.',
+      'Convert video files into multiple formats and resolutions for optimised playback, faster delivery and better viewing experience',
     bgImage: '/figma-assets/s4_sol5.png',
   },
 ]
@@ -196,11 +196,9 @@ export function Solutions() {
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
 
-                    {/* Dark Gradient Overlay for non-hovered state */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent transition-opacity duration-300 group-hover:opacity-0" />
-
-                    {/* Brightcove Vibrant Yellow Hover Background Overlay */}
-                    <div className="bg-[#f3c12c] absolute inset-0 opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100 z-10" />
+                    {/* Dark Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent transition-opacity duration-300" />
+                    
 
                     {/* Permanent Scooped Bottom-Right Notch with Arrow (matching Figma & Brightcove) */}
                     <div className="bc-sol-notch-br absolute -right-1 -bottom-1 flex size-16 items-center justify-center rounded-tl-[24px] z-30 transition-all duration-200">
@@ -210,7 +208,7 @@ export function Solutions() {
                         viewBox="0 0 32 32"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        className="size-6 transition-all duration-300 stroke-white/60 group-hover:stroke-[#f3c12c] group-hover:translate-x-1 group-hover:-translate-y-1"
+                        className="size-6 transition-all duration-300 stroke-white/70 group-hover:stroke-white group-hover:translate-x-1 group-hover:-translate-y-1"
                       >
                         <path
                           d="M9.33398 22.6693L22.6673 9.33594"
@@ -230,20 +228,20 @@ export function Solutions() {
                     {/* Card Content (Large Bold Text like Figma) */}
                     <div className="relative z-20 space-y-3 pr-8 pb-1">
                       <div className="flex flex-col">
-                        <h3 className="text-[34px] sm:text-[40px] lg:text-[44px] font-bold text-white group-hover:text-[#101010] transition-colors duration-200 leading-[1.08] tracking-tight">
+                        <h3 className="text-[34px] sm:text-[40px] lg:text-[44px] font-bold text-white transition-colors duration-200 leading-[1.08] tracking-tight">
                           {item.title}
                         </h3>
                         <div className="flex items-baseline gap-1.5">
-                          <h3 className="text-[34px] sm:text-[40px] lg:text-[44px] font-bold text-white group-hover:text-[#101010] transition-colors duration-200 leading-[1.08] tracking-tight">
+                          <h3 className="text-[34px] sm:text-[40px] lg:text-[44px] font-bold text-white transition-colors duration-200 leading-[1.08] tracking-tight">
                             {item.subtitle}
                           </h3>
-                          <span className="text-[12px] font-bold text-white/60 group-hover:text-black/60 transition-colors duration-200 uppercase">
+                          <span className="text-[12px] font-bold text-white/60 group-hover:text-white/80 transition-colors duration-200 uppercase">
                             TM
                           </span>
                         </div>
                       </div>
 
-                      <p className="text-[15px] sm:text-[16px] lg:text-[17px] leading-relaxed text-white/80 group-hover:text-[#101010] transition-colors duration-200 line-clamp-3">
+                      <p className="text-[15px] sm:text-[16px] lg:text-[17px] leading-relaxed text-white/80 group-hover:text-white transition-colors duration-200 line-clamp-3">
                         {item.description}
                       </p>
                     </div>
